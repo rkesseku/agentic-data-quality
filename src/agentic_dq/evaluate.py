@@ -24,6 +24,16 @@ from .datasets import Dataset, benchmark_suite
 
 FRAMEWORKS = ["rules_baseline", "pydantic_ai", "crewai", "autogen"]
 
+# One dataset per severity plus a clean control. Small enough for a free-tier Groq key,
+# which allows about 200,000 tokens a day (a single agent run uses roughly 30,000).
+PILOT_DATASETS = ["low_00", "medium_00", "high_00", "clean_00"]
+
+_QUOTA_MARKERS = ("Rate limit reached", "RateLimitError", "rate_limit_exceeded")
+
+
+class QuotaExhausted(RuntimeError):
+    """The provider refused for quota reasons. Not a model failure, so it is never scored."""
+
 
 @dataclass
 class RunRecord:
@@ -58,6 +68,8 @@ def run_one(framework: str, ds: Dataset, mode: str, model: str | None) -> RunRec
         calls = tin = tout = None
         tools = 0
     latency = time.perf_counter() - t0
+    if err and any(m in err for m in _QUOTA_MARKERS):
+        raise QuotaExhausted(f"{framework} on {ds.name}: {err}")
     rec = RunRecord(framework, ds.name, ds.severity, valid, err, round(latency, 3), calls, tin,
                     tout, tools, [list(p) for p in pred], [list(t) for t in truth])
     return score_record(rec)
@@ -136,36 +148,91 @@ def summarize(records: list[RunRecord], n_boot: int = 2000) -> dict[str, Any]:
     }
 
 
+def _load_cache(path: Path | None, model: str | None) -> dict[tuple[str, str], RunRecord]:
+    """Finished runs from earlier invocations, keyed by (framework, dataset)."""
+    done: dict[tuple[str, str], RunRecord] = {}
+    if path is None or not path.exists():
+        return done
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row.pop("model", None) != model:
+            continue
+        rec = RunRecord(**row)
+        done[(rec.framework, rec.dataset)] = rec
+    return done
+
+
 def evaluate(mode: str = "offline", frameworks: list[str] | None = None,
              model: str | None = None, seed: int = 7, replicates: int = 4, n_clean: int = 3,
              n_rows: int = 1200, n_boot: int = 2000, limit: int | None = None,
-             verbose: bool = False) -> dict[str, Any]:
+             verbose: bool = False, datasets: list[str] | None = None,
+             cache: str | Path | None = None) -> dict[str, Any]:
+    """Run and score every framework on the suite.
+
+    With ``cache`` each finished run is appended to a JSON-lines file and skipped on the
+    next call, so a long real-model run can be spread over several days of API quota. A
+    quota refusal stops the run (``partial`` is set in the result) instead of being
+    scored as a model failure.
+    """
     frameworks = frameworks or FRAMEWORKS
     unknown = [f for f in frameworks if f not in AUDITORS]
     if unknown:
         raise ValueError(f"unknown framework(s): {unknown}")
+    if mode != "offline":
+        from .agents.base import groq_model_name
+
+        model = groq_model_name(model)
     suite = benchmark_suite(seed=seed, replicates=replicates, n_clean=n_clean, n_rows=n_rows)
+    if datasets:
+        missing = set(datasets) - {d.name for d in suite}
+        if missing:
+            raise ValueError(f"unknown dataset(s): {sorted(missing)}")
+        suite = [d for d in suite if d.name in datasets]
     if limit:
         suite = suite[:limit]
-    records: dict[str, list[RunRecord]] = {}
-    for fw in frameworks:
-        # The baseline makes no model calls, so it is identical in both modes.
-        fw_mode = "offline" if fw == "rules_baseline" else mode
-        recs = []
-        for ds in suite:
-            rec = run_one(fw, ds, fw_mode, model)
+    cache_path = Path(cache) if cache else None
+    done = _load_cache(cache_path, model)
+    records: dict[str, list[RunRecord]] = {fw: [] for fw in frameworks}
+    stopped: str | None = None
+    # Dataset-major order, so a run cut short by quota covers every framework evenly.
+    for ds in suite:
+        for fw in frameworks:
+            if (fw, ds.name) in done:
+                records[fw].append(done[(fw, ds.name)])
+                continue
+            if stopped:
+                continue
+            # The baseline makes no model calls, so it is identical in both modes.
+            fw_mode = "offline" if fw == "rules_baseline" else mode
+            try:
+                rec = run_one(fw, ds, fw_mode, model)
+            except QuotaExhausted as exc:
+                stopped = str(exc)[:300]
+                if verbose:
+                    print(f"stopping, quota reached: {stopped}")
+                continue
             if verbose:
                 print(f"{fw:15s} {ds.name:10s} valid={rec.valid} tp={rec.tp} fp={rec.fp} "
                       f"fn={rec.fn} {rec.latency_s:.2f}s")
-            recs.append(rec)
-        records[fw] = recs
+            records[fw].append(rec)
+            if cache_path is not None:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                with cache_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({**asdict(rec), "model": model}) + "\n")
+    complete = [d.name for d in suite
+                if all(any(r.dataset == d.name for r in records[fw]) for fw in frameworks)]
     return {
         "mode": mode,
         "model": model if mode != "offline" else "scripted (offline)",
         "suite": {"seed": seed, "replicates": replicates, "n_clean": n_clean, "n_rows": n_rows,
                   "datasets": [d.name for d in suite],
                   "n_planted": sum(len(d.planted) for d in suite)},
-        "metrics": {fw: summarize(recs, n_boot) for fw, recs in records.items()},
+        "partial": stopped is not None or len(complete) < len(suite),
+        "complete_datasets": complete,
+        "stopped_reason": stopped,
+        "metrics": {fw: summarize(recs, n_boot) for fw, recs in records.items() if recs},
         "runs": {fw: [asdict(r) for r in recs] for fw, recs in records.items()},
     }
 
@@ -174,10 +241,14 @@ def evaluate(mode: str = "offline", frameworks: list[str] | None = None,
 def to_markdown(result: dict[str, Any]) -> str:
     lines = [f"# Evaluation ({result['mode']} mode)", "",
              f"Model: {result['model']}. Suite: {len(result['suite']['datasets'])} datasets, "
-             f"{result['suite']['n_planted']} planted issues, seed {result['suite']['seed']}.", "",
+             f"{result['suite']['n_planted']} planted issues, seed {result['suite']['seed']}.", ""]
+    if result.get("partial"):
+        lines += [f"Partial run: {len(result.get('complete_datasets', []))} of "
+                  f"{len(result['suite']['datasets'])} datasets finished for every framework.", ""]
+    lines += [
              "| Framework | Precision | Recall | F1 (95% CI) | Schema-valid | Clean false alarms "
-             "(mean) | Median latency (s) | LLM calls (mean) | Tool calls (mean) |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "(mean) | Median latency (s) | LLM calls (mean) | Tokens (mean) | Tool calls (mean) |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for fw, m in result["metrics"].items():
         ci = m["ci95"]["f1"]
         calls = "n/a" if m["llm_calls_mean"] is None else m["llm_calls_mean"]
@@ -185,6 +256,7 @@ def to_markdown(result: dict[str, Any]) -> str:
             f"| {fw} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} "
             f"({ci[0]:.3f} to {ci[1]:.3f}) | {m['schema_valid_rate']:.2f} | "
             f"{m['clean_false_alarms_mean']} | {m['latency_s_median']} | {calls} | "
+            f"{'n/a' if m['tokens_mean'] is None else int(m['tokens_mean'])} | "
             f"{m['tool_calls_mean']} |")
     lines += ["", "Recall by issue type", "",
               "| Framework | " + " | ".join(next(iter(result["metrics"].values()))

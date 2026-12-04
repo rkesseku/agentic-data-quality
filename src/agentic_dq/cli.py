@@ -31,15 +31,29 @@ def cmd_audit(a: argparse.Namespace) -> int:
     return 0
 
 
+def _dataset_list(a: argparse.Namespace) -> list[str] | None:
+    from .evaluate import PILOT_DATASETS
+
+    if a.pilot:
+        return PILOT_DATASETS
+    return a.datasets.split(",") if a.datasets else None
+
+
 def cmd_evaluate(a: argparse.Namespace) -> int:
     from .evaluate import check_gate, evaluate, write_gate_baseline, write_outputs
 
     frameworks = a.frameworks.split(",") if a.frameworks else None
     result = evaluate(mode=a.mode, frameworks=frameworks, model=a.model, seed=a.seed,
                       replicates=a.replicates, n_clean=a.n_clean, n_rows=a.rows,
-                      n_boot=a.n_boot, limit=a.limit, verbose=a.verbose)
+                      n_boot=a.n_boot, limit=a.limit, verbose=a.verbose,
+                      datasets=_dataset_list(a), cache=a.cache)
     paths = write_outputs(result, a.out)
     print(Path(paths["md"]).read_text())
+    if result.get("partial"):
+        print(f"PARTIAL: {len(result['complete_datasets'])} of {len(result['suite']['datasets'])} "
+              "datasets done for every framework. Run the same command again later to continue.")
+        if result.get("stopped_reason"):
+            print(f"stopped: {result['stopped_reason']}")
     if a.update_gate:
         write_gate_baseline(result, a.update_gate)
         print(f"gate baseline written to {a.update_gate}")
@@ -90,6 +104,11 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--limit", type=int, default=None, help="only the first N datasets")
     ev.add_argument("--gate", default=None, help="gate spec JSON; exit 1 on violation")
     ev.add_argument("--update-gate", default=None, help="write a new gate spec JSON")
+    ev.add_argument("--datasets", default=None, help="comma list of dataset names")
+    ev.add_argument("--pilot", action="store_true",
+                    help="small free-tier suite: low_00, medium_00, high_00, clean_00")
+    ev.add_argument("--cache", default=None,
+                    help="JSON-lines file of finished runs; reruns skip them (resumable)")
     ev.add_argument("--verbose", action="store_true")
     suite_args(ev)
     ev.set_defaults(func=cmd_evaluate)

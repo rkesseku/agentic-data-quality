@@ -61,3 +61,38 @@ def test_invalid_run_counts_against_schema_rate(monkeypatch):
     m = result["metrics"]["pydantic_ai"]
     assert m["schema_valid_rate"] == 0.0
     assert m["recall"] == 0.0
+
+
+def test_quota_refusal_stops_without_scoring_and_cache_resumes(monkeypatch, tmp_path):
+    import agentic_dq.evaluate as ev
+
+    real = ev.run_auditor
+    calls = {"n": 0}
+
+    def flaky(framework, df, mode="offline", model=None):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise RuntimeError("RateLimitError: Rate limit reached on tokens per day (TPD)")
+        return real("rules_baseline", df, mode="offline")
+
+    monkeypatch.setattr(ev, "run_auditor", flaky)
+    cache = tmp_path / "runs.jsonl"
+    kw = dict(frameworks=["pydantic_ai"], replicates=1, n_clean=0, n_rows=400, n_boot=20,
+              cache=cache)
+    first = ev.evaluate(**kw)
+    assert first["partial"] and "Rate limit" in first["stopped_reason"]
+    assert len(first["runs"]["pydantic_ai"]) == 1        # quota failure is not scored
+    assert len(cache.read_text().splitlines()) == 1
+
+    second = ev.evaluate(**kw)                            # resumes, skips the cached run
+    assert not second["partial"]
+    assert len(second["runs"]["pydantic_ai"]) == 3
+    assert calls["n"] == 4
+    assert second["metrics"]["pydantic_ai"]["schema_valid_rate"] == 1.0
+
+
+def test_pilot_subset_selects_named_datasets():
+    from agentic_dq.evaluate import PILOT_DATASETS
+
+    result = evaluate(frameworks=["rules_baseline"], datasets=PILOT_DATASETS, n_boot=20)
+    assert result["suite"]["datasets"] == PILOT_DATASETS
