@@ -245,6 +245,9 @@ def to_markdown(result: dict[str, Any]) -> str:
     if result.get("partial"):
         lines += [f"Partial run: {len(result.get('complete_datasets', []))} of "
                   f"{len(result['suite']['datasets'])} datasets finished for every framework.", ""]
+    if not result["metrics"]:
+        lines.append("No runs finished yet.")
+        return "\n".join(lines) + "\n"
     lines += [
              "| Framework | Precision | Recall | F1 (95% CI) | Schema-valid | Clean false alarms "
              "(mean) | Median latency (s) | LLM calls (mean) | Tokens (mean) | Tool calls (mean) |",

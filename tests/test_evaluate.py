@@ -96,3 +96,11 @@ def test_pilot_subset_selects_named_datasets():
 
     result = evaluate(frameworks=["rules_baseline"], datasets=PILOT_DATASETS, n_boot=20)
     assert result["suite"]["datasets"] == PILOT_DATASETS
+
+
+def test_markdown_handles_no_finished_runs():
+    from agentic_dq.evaluate import to_markdown
+
+    result = {"mode": "groq", "model": "m", "partial": True, "complete_datasets": [],
+              "suite": {"datasets": ["low_00"], "n_planted": 4, "seed": 7}, "metrics": {}}
+    assert "No runs finished yet." in to_markdown(result)
