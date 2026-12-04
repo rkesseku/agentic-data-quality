@@ -35,6 +35,7 @@ from ..tools import TOOL_DESCRIPTIONS, Toolbox
 from . import scripted
 from .base import (
     GROQ_BASE_URL,
+    GROQ_MAX_RETRIES,
     REPORT_FORMAT,
     SYSTEM_PROMPT,
     AgentRun,
@@ -146,7 +147,8 @@ def make_clients(mode: str, model: str | None):
 
     def client():
         return OpenAIChatCompletionClient(model=groq_model_name(model), base_url=GROQ_BASE_URL,
-                                          api_key=groq_key(), model_info=info, temperature=0.0)
+                                          api_key=groq_key(), model_info=info, temperature=0.0,
+                                          max_retries=GROQ_MAX_RETRIES)
 
     return client(), client()
 
@@ -158,7 +160,7 @@ async def _run(df: pd.DataFrame, mode: str, model: str | None) -> tuple[TaskResu
     analyst = AssistantAgent(
         "analyst", model_client=analyst_client, tools=make_tools(tb),
         system_message=SYSTEM_PROMPT + "\n" + REPORT_FORMAT,
-        reflect_on_tool_use=False, max_tool_iterations=12,
+        reflect_on_tool_use=True, max_tool_iterations=30,
     )
     critic = AssistantAgent("critic", model_client=critic_client, system_message=CRITIC_PROMPT)
     termination = TextMentionTermination("APPROVED", sources=["critic"]) | MaxMessageTermination(30)

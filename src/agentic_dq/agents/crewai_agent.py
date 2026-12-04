@@ -26,6 +26,7 @@ from ..schema import AuditReport  # noqa: E402
 from ..tools import TOOL_DESCRIPTIONS, Toolbox  # noqa: E402
 from . import scripted  # noqa: E402
 from .base import (  # noqa: E402
+    GROQ_MAX_RETRIES,
     REPORT_FORMAT,
     SYSTEM_PROMPT,
     AgentRun,
@@ -40,7 +41,9 @@ REVIEWER_ROLE = "Quality reviewer"
 
 # ---------------------------------------------------------------- tools
 class NoArgs(BaseModel):
-    pass
+    # Groq rejects a tool schema with no properties, so no-argument tools get one
+    # optional field that is dropped before the tool runs.
+    note: str = Field(default="", description="Optional. Leave empty.")
 
 
 class ColumnArgs(BaseModel):
@@ -69,6 +72,7 @@ class ToolboxTool(BaseTool):
     toolbox: Any = Field(exclude=True)
 
     def _run(self, **kwargs: Any) -> str:
+        kwargs.pop("note", None)
         return self.toolbox.call(self.name, kwargs)
 
 
@@ -135,8 +139,8 @@ def make_llms(mode: str, model: str | None):
         return ScriptedCrewLLM(), ScriptedCrewLLM()
     name = f"groq/{groq_model_name(model)}"
     key = groq_key()
-    return LLM(model=name, api_key=key, temperature=0.0), LLM(model=name, api_key=key,
-                                                              temperature=0.0)
+    return tuple(LLM(model=name, api_key=key, temperature=0.0, num_retries=GROQ_MAX_RETRIES)
+                 for _ in range(2))
 
 
 def build_crew(tb: Toolbox, mode: str, model: str | None) -> tuple[Crew, list[Any]]:

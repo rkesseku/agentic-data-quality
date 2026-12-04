@@ -14,6 +14,9 @@ from ..schema import AuditReport
 # gpt-oss-120b is the production model Groq recommends in their place.
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+# Groq free tier allows 8,000 tokens per minute, so multi-agent runs hit 429s.
+# The OpenAI SDK and LiteLLM back off and honour retry-after when given retries.
+GROQ_MAX_RETRIES = 8
 
 SYSTEM_PROMPT = """You are a data-quality auditor for a tabular health encounter extract.
 Use the tools to inspect the data. Never guess numbers: every finding must cite tool output.
@@ -29,7 +32,9 @@ Severity is low, medium or high."""
 
 REPORT_FORMAT = (
     'Return the final report as a single JSON object with keys "issues" and "summary". '
-    'Each issue has "column", "issue_type", "severity", "evidence" and "suggested_fix".'
+    'Each issue has "column", "issue_type", "severity", "evidence" and "suggested_fix". '
+    # gpt-oss on Groq otherwise tries to call a tool named "JSON" for the final answer.
+    "Write the JSON as plain text in your reply. Do not call a tool to produce it."
 )
 
 

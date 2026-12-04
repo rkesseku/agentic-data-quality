@@ -26,7 +26,7 @@ from pydantic_ai.models.function import AgentInfo, FunctionModel
 from ..schema import AuditReport
 from ..tools import Toolbox
 from . import scripted
-from .base import SYSTEM_PROMPT, AgentRun, groq_key, groq_model_name
+from .base import GROQ_MAX_RETRIES, SYSTEM_PROMPT, AgentRun, groq_key, groq_model_name
 
 
 # Tools take the Toolbox through RunContext.deps, so one agent can audit any frame.
@@ -114,10 +114,12 @@ def build_agent(model) -> Agent[Toolbox, AuditReport]:
 def make_model(mode: str, model: str | None):
     if mode == "offline":
         return scripted_model()
+    from groq import AsyncGroq
     from pydantic_ai.models.groq import GroqModel
     from pydantic_ai.providers.groq import GroqProvider
 
-    return GroqModel(groq_model_name(model), provider=GroqProvider(api_key=groq_key()))
+    client = AsyncGroq(api_key=groq_key(), max_retries=GROQ_MAX_RETRIES)
+    return GroqModel(groq_model_name(model), provider=GroqProvider(groq_client=client))
 
 
 def audit(df: pd.DataFrame, mode: str = "offline", model: str | None = None) -> AgentRun:
