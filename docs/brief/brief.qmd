@@ -51,7 +51,16 @@ format:
     #v(-0.55em) #line(length: 100%, stroke: 0.4pt + rgb("#999999"))
   ] },
   numbering: "1",
-  number-align: center,
+  footer: context {
+    set text(size: 8.5pt)
+    if counter(page).get().first() == 1 {
+      line(length: 28%, stroke: 0.4pt + rgb("#999999"))
+      v(-0.4em)
+      text(fill: rgb("#444444"))[Code, data and reproduction steps: #link("https://github.com/rkesseku/agentic-data-quality")[github.com/rkesseku/agentic-data-quality]]
+      v(-0.1em)
+    }
+    align(center, counter(page).display("1"))
+  },
 )
 #let keyresults(body) = block(width: 100%, inset: (x: 10pt, y: 8pt), stroke: (top: 0.6pt, bottom: 0.6pt), above: 1em, below: 1.2em)[
   #set text(size: 9.6pt)
@@ -68,8 +77,6 @@ format:
   #text(size: 11.5pt, style: "italic")[One toolbox, one output schema and one test set for PydanticAI, CrewAI and AutoGen, with a rules baseline and a tested delivery path]
   #v(0.9em)
   #text(size: 11pt)[Reagan Kesseku, Ph.D.]
-  #linebreak()
-  #text(size: 9.5pt)[Independent portfolio project #h(0.4em)·#h(0.4em) #link("https://github.com/rkesseku/agentic-data-quality")[github.com/rkesseku/agentic-data-quality]]
   #v(0.2em)
 ]
 #v(0.6em)
@@ -105,7 +112,7 @@ A fair comparison holds the tools, the output contract and a test set with a kno
 
 ## Architecture
 
-![Pipeline. One toolbox serves all four auditors, every auditor returns the same `AuditReport` schema, and the evaluation scores each report against the planted ground truth. The delivery path builds, gates and deploys the API.](figures/architecture.png){#fig-arch width=86%}
+![Pipeline. One toolbox serves all four auditors, every auditor returns the same `AuditReport` schema, and the evaluation scores each report against the planted ground truth. The delivery path builds, gates and deploys the API.](figures/architecture.png){#fig-arch width=100%}
 
 ## How it works, end to end
 
@@ -142,7 +149,7 @@ All results come from the committed offline run (`docs/results/offline_results.j
 
 The rules baseline found 46 of the 48 planted issues and reported nothing that was not planted. Both misses were low-severity missingness in the charges column. Blanking 2% of batch-B rows gives an overall missing rate of 2% and a batch gap of 4%, which both sit under the fixed 5% thresholds. Missingness recall was therefore 3 of 5, and recall on low-severity tables was 0.88. Every other issue type was found every time (@fig-types). The thresholds trade these two misses against false alarms, since the clean tables carry about 2% natural missingness in two lab columns and none of the three drew an alarm.
 
-![Recall by planted issue type in the offline run. The four auditors made exactly the same predictions on every table, so one bar serves all of them.](figures/detection_by_type.png){#fig-types width=70%}
+![Recall by planted issue type in the offline run. The four auditors made exactly the same predictions on every table, so one bar serves all of them.](figures/detection_by_type.png){#fig-types width=80%}
 
 The three agent integrations reproduced the baseline table by table, and every run returned a schema-valid report. This was expected by construction, because the scripted policy uses the baseline's own planning and reporting functions. The agreement shows that tool registration, tool execution, message passing and output validation work in all three frameworks. It does not show that any framework, or any language model, audits well. The identical intervals follow from identical predictions, and they are wide because the suite has only 15 tables. The precision interval cannot show any uncertainty, because there were no false positives to resample.
 
@@ -150,7 +157,7 @@ The three agent integrations reproduced the baseline table by table, and every r
 
 The frameworks drove the same 20.3 tool calls with very different numbers of model calls (@fig-cost). PydanticAI and AutoGen accept parallel tool calls, so the scripted model requested every check in one turn. That took 3 model calls per table for PydanticAI and 4 for AutoGen, including the critic. CrewAI's ReAct loop [@yao2023react] runs one tool per model call, which cost 22.3 calls per table. With a real model each extra call adds latency and tokens, so this difference matters even before accuracy is measured.
 
-![Left, mean LLM calls per table. Right, latency of each table run on a log scale, with the median as a black bar. The first table of each agent run took longest, up to 8.5 s for CrewAI.](figures/loop_cost.png){#fig-cost width=82%}
+![Left, mean LLM calls per table. Right, latency of each table run on a log scale, with the median as a black bar. The first table of each agent run took longest, up to 8.5 s for CrewAI.](figures/loop_cost.png){#fig-cost width=100%}
 
 The latencies measure framework overhead around instant scripted replies, with medians from 0.021 s for the baseline to 0.085 s for CrewAI. The slow first table fits a one-time start-up cost. These numbers are not a forecast of real-model latency, and they move a little from run to run.
 
