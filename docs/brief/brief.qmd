@@ -1,0 +1,185 @@
+---
+bibliography: references.bib
+csl: apa.csl
+citeproc: true
+link-citations: true
+link-bibliography: true
+linkcolor: "#1f4e9e"
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 1in, top: 1in, bottom: 0.95in}
+    fontsize: 10.5pt
+    mainfont: "Libertinus Serif"
+    section-numbering: "1.1"
+    toc: false
+---
+
+```{=typst}
+#set text(font: "Libertinus Serif", size: 10.5pt, hyphenate: true, lang: "en")
+#set par(justify: true, leading: 0.6em, spacing: 0.95em, first-line-indent: (amount: 1.2em, all: false))
+#show raw: set text(font: "DejaVu Sans Mono", size: 8.6pt)
+#show link: set text(fill: rgb("#1a3d7c"))
+#show cite: set text(fill: rgb("#1a3d7c"))
+#show <refs>: set par(hanging-indent: 0.5in, first-line-indent: 0pt, justify: false)
+#set bibliography(title: "References")
+#show bibliography: set text(size: 9.5pt)
+#show bibliography: set par(justify: false)
+// Headings: black, numbered, compact
+#show heading: set text(fill: black)
+#show heading.where(level: 1): it => block(above: 1.35em, below: 0.7em)[#set text(size: 12pt, weight: "bold"); #it]
+#show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em)[#set text(size: 10.5pt, weight: "bold", style: "italic"); #it]
+#show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em)[#set text(size: 10.5pt, weight: "regular", style: "italic"); #it]
+// Booktabs tables, captions above tables and below figures, 9.5pt captions with bold labels
+#set table.hline(stroke: 0.5pt)
+#show table: it => box(stroke: (top: 0.9pt, bottom: 0.9pt), it)
+#show table: set text(size: 9.3pt)
+#show table: set par(justify: false)
+#show figure.where(kind: table): set figure.caption(position: top)
+#show figure.caption: set text(size: 9.3pt)
+#show figure.caption: set par(justify: true, first-line-indent: 0pt)
+#show figure.caption: it => context [#strong[#it.supplement~#it.counter.display(it.numbering).] #it.body]
+#set figure(gap: 0.8em)
+#show figure: set block(above: 1.3em, below: 1.3em)
+#set list(indent: 0.9em, body-indent: 0.5em)
+#set enum(indent: 0.9em, body-indent: 0.5em)
+// Running head from page 2, centered page number
+#set page(
+  header: context { if counter(page).get().first() > 1 [
+    #set text(size: 8.5pt, fill: rgb("#555555"))
+    #smallcaps[R. Kesseku] #h(1fr) #emph[Agentic Data-Quality Auditing]
+    #v(-0.55em) #line(length: 100%, stroke: 0.4pt + rgb("#999999"))
+  ] },
+  numbering: "1",
+  number-align: center,
+)
+#let keyresults(body) = block(width: 100%, inset: (x: 10pt, y: 8pt), stroke: (top: 0.6pt, bottom: 0.6pt), above: 1em, below: 1.2em)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: false)
+  #text(weight: "bold", size: 9.6pt)[Key results] \
+  #body
+]
+// Title block
+#align(center)[
+  #set par(justify: false, first-line-indent: 0pt)
+  #v(0.2em)
+  #text(size: 16.5pt, weight: "bold")[Agentic Data-Quality Auditing Across Three Frameworks]
+  #v(0.35em)
+  #text(size: 11.5pt, style: "italic")[One toolbox, one output schema and one test set for PydanticAI, CrewAI and AutoGen, with a rules baseline and a tested delivery path]
+  #v(0.9em)
+  #text(size: 11pt)[Reagan Kesseku, Ph.D.]
+  #linebreak()
+  #text(size: 9.5pt)[Independent portfolio project #h(0.4em)·#h(0.4em) #link("https://github.com/rkesseku/agentic-data-quality")[github.com/rkesseku/agentic-data-quality]]
+  #v(0.2em)
+]
+#v(0.6em)
+#pad(x: 0.45in)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: true)
+  #align(center)[#text(weight: "bold", size: 9.6pt)[Abstract]]
+  #v(-0.2em)
+  Agent frameworks are usually compared through single demos. This project builds the same data-quality auditor three times, in PydanticAI, CrewAI and AutoGen, on one shared set of deterministic pandas tools and one Pydantic output schema. Each version is scored against planted ground truth and against a rules baseline that uses no language model. The suite has 15 synthetic health encounter tables with 48 planted issues of seven types. The rules baseline found 46 of the 48 with no false positives (F1 0.979, 95% bootstrap interval 0.945 to 1.000). In offline mode each framework runs a deterministic scripted model, and all three reproduced the baseline on every table. That agreement shows that tool calling, message passing and schema validation work. It says nothing about how well a real language model audits data. The frameworks differed in loop cost, from 3 model calls per table for PydanticAI to 22.3 for CrewAI. A real-model comparison is pending, and the repository ships a tested Jenkins and Ansible delivery path.
+  #v(0.3em)
+  #emph[Keywords:] data quality, LLM agents, agent frameworks, evaluation, continuous integration
+]
+```
+
+
+```{=typst}
+#keyresults[
+- Rules baseline F1 *0.979* (95% CI 0.945 to 1.000). It found 46 of 48 planted issues and raised no alarm on the 3 clean tables.
+- Run offline with deterministic scripted models, all three agent frameworks matched the baseline on every table and always returned a schema-valid report. This validates the wiring and the schema. It does *not* measure model quality.
+- Model calls per table for the same 20.3 tool calls: 3 for PydanticAI, 4 for AutoGen and 22.3 for CrewAI.
+- Real-model comparison on Groq: pending, with no results yet.
+- Stack: Python, pandas, Pydantic, PydanticAI, CrewAI, AutoGen, FastAPI, Docker, Jenkins, Ansible, pytest, GitHub Actions.
+]
+```
+
+# The problem
+
+Health data extracts need checking before anyone models them. Columns go missing after a feed breaks, units change between sites, identifiers repeat and new category codes appear. Several frameworks now build language-model agents for this kind of work, but claims about them usually come from a single demo.
+
+A fair comparison holds the tools, the output contract and a test set with a known answer fixed, so that only the framework and, in real runs, the model's behavior vary. Data-quality auditing suits this design. Every issue is planted at a known column with a known type, the auditor still has to choose which checks to run and interpret the numbers, and a strong rules baseline gives the agents an honest bar to clear.
+
+# Approach
+
+## Architecture
+
+![Pipeline. One toolbox serves all four auditors, every auditor returns the same `AuditReport` schema, and the evaluation scores each report against the planted ground truth. The delivery path builds, gates and deploys the API.](figures/architecture.png){#fig-arch width=86%}
+
+## How it works, end to end
+
+*Data and planted issues.* A seeded generator writes synthetic encounter tables with identifiers, admit and discharge dates, age, sex, payer, ICD-10 codes, glucose, creatinine, weight, length of stay and charges, split into two batches. Each dirty table receives four issue types drawn from seven, each in a different column. The types are missingness in batch B only, impossible values, values recorded in the wrong unit, duplicate identifiers, swapped admit and discharge dates, batch-B rows recoded to a new or rare category, and a column overwritten with one value. Severity sets the share of rows touched (2%, 6% or 15%, and 4%, 10% or 25% of batch-B rows for category drift). The suite has 15 tables of 1,200 rows, four at each severity plus three clean tables, with 48 planted issues (seed 7). The clean tables keep natural variation, including about 2% missingness in two lab columns, so a detector that flags any missing value pays for it in false alarms.
+
+*Shared tools and output contract.* Eight deterministic pandas checks form the only way any auditor sees the data. They cover a schema summary, missingness overall and by batch, range rules, a unit-confusion check, duplicate identifiers, date logic, drift between batches (population stability index and Kolmogorov–Smirnov) and constant columns. Each returns JSON, and all frameworks receive the same tool descriptions from one dictionary. Every auditor must return an `AuditReport`, a Pydantic model holding a summary and a list of issues with column, issue type, severity, evidence and a suggested fix.
+
+*Four auditors.* The *rules baseline* plans the relevant checks from the schema summary and applies fixed thresholds, with no model involved. The *PydanticAI* auditor is one agent with the eight tools and `AuditReport` as its output type [@pydanticai]. The *CrewAI* crew has a profiler agent with the tools and a reviewer agent without them, run in sequence [@crewai]. The *AutoGen* team pairs an analyst that holds the tools with a critic in a round-robin chat, which ends when the critic writes APPROVED or after 30 messages [@wu2023autogen]. The reviewer and the critic can only drop or relabel findings from the evidence quoted to them, because a second agent of that kind is part of the design under test. For CrewAI and AutoGen the final text is parsed and validated outside the framework, so a schema failure cannot be repaired by a hidden extra model call.
+
+*Offline mode.* For offline runs a deterministic scripted policy takes the model's place inside each framework's own model slot. The policy asks for the schema summary, then for the same checks the baseline plans, and then writes the report with the baseline's own reporting function. It never touches the data frame. Everything it knows arrives through the framework's tool calling, message passing and output handling. Offline agents should therefore match the baseline exactly, and any gap would mean a broken integration.
+
+*Evaluation.* A predicted issue counts only if its `(column, issue type)` pair matches a planted one. Severity, evidence and fixes are reported but not scored. A run that raises an error or fails schema validation gets no predictions, so its planted issues count as misses. Precision, recall and F1 are micro-averaged over the suite, with 95% percentile bootstrap intervals that resample whole tables [@efron1993] using the same resampled indices for every auditor. The evaluation also records the schema-valid rate, false alarms on clean tables, latency per table and the number of model and tool calls.
+
+*Delivery.* A FastAPI service exposes `POST /audit` and `GET /health`. The `Jenkinsfile` is a declarative pipeline that lints with ruff, runs the tests, runs an offline evaluation gate, builds the Docker image and deploys it with Ansible. The gate fails the build if any framework's schema-valid rate falls below 1.0 or the baseline F1 falls below the value stored in the repository. A Jenkins controller boots from Configuration as Code with the pipeline job already defined [@jcasc]. An Ansible role renders the environment file, runs the container, restarts it through a handler when the configuration changes and polls the health endpoint [@ansible].
+
+# Results
+
+All results come from the committed offline run (`docs/results/offline_results.json`).
+
+## Detection
+
+::: {#tbl-results tbl-colwidths="[21,11,9,21,10,10,10,8]"}
+
+| Auditor | Precision | Recall | F1 (95% CI) | Schema-valid | Clean-table alarms | Median latency (s) | LLM calls |
+|---|---|---|---|---|---|---|---|
+| Rules baseline | 1.000 | 0.958 | 0.979 [0.945, 1.000] | 1.00 | 0 of 3 | **0.021** | **0** |
+| PydanticAI (offline) | 1.000 | 0.958 | 0.979 [0.945, 1.000] | 1.00 | 0 of 3 | 0.055 | 3 |
+| CrewAI (offline) | 1.000 | 0.958 | 0.979 [0.945, 1.000] | 1.00 | 0 of 3 | 0.085 | 22.3 |
+| AutoGen (offline) | 1.000 | 0.958 | 0.979 [0.945, 1.000] | 1.00 | 0 of 3 | 0.077 | 4 |
+
+: Offline run on 15 tables with 48 planted issues. LLM calls are means per table, and every auditor made 20.3 tool calls per table on average. The detection columns are identical in every row, so bold marks the best value only in the latency and call columns. The agents use scripted models, so their detection columns check the integration and say nothing about model quality.
+
+:::
+
+The rules baseline found 46 of the 48 planted issues and reported nothing that was not planted. Both misses were low-severity missingness in the charges column. Blanking 2% of batch-B rows gives an overall missing rate of 2% and a batch gap of 4%, which both sit under the fixed 5% thresholds. Missingness recall was therefore 3 of 5, and recall on low-severity tables was 0.88. Every other issue type was found every time (@fig-types). The thresholds trade these two misses against false alarms, since the clean tables carry about 2% natural missingness in two lab columns and none of the three drew an alarm.
+
+![Recall by planted issue type in the offline run. The four auditors made exactly the same predictions on every table, so one bar serves all of them.](figures/detection_by_type.png){#fig-types width=70%}
+
+The three agent integrations reproduced the baseline table by table, and every run returned a schema-valid report. This was expected by construction, because the scripted policy uses the baseline's own planning and reporting functions. The agreement shows that tool registration, tool execution, message passing and output validation work in all three frameworks. It does not show that any framework, or any language model, audits well. The identical intervals follow from identical predictions, and they are wide because the suite has only 15 tables. The precision interval cannot show any uncertainty, because there were no false positives to resample.
+
+## Cost of the agent loop
+
+The frameworks drove the same 20.3 tool calls with very different numbers of model calls (@fig-cost). PydanticAI and AutoGen accept parallel tool calls, so the scripted model requested every check in one turn. That took 3 model calls per table for PydanticAI and 4 for AutoGen, including the critic. CrewAI's ReAct loop [@yao2023react] runs one tool per model call, which cost 22.3 calls per table. With a real model each extra call adds latency and tokens, so this difference matters even before accuracy is measured.
+
+![Left, mean LLM calls per table. Right, latency of each table run on a log scale, with the median as a black bar. The first table of each agent run took longest, up to 8.5 s for CrewAI.](figures/loop_cost.png){#fig-cost width=82%}
+
+The latencies measure framework overhead around instant scripted replies, with medians from 0.021 s for the baseline to 0.085 s for CrewAI. The slow first table fits a one-time start-up cost. These numbers are not a forecast of real-model latency, and they move a little from run to run.
+
+## Delivery checks
+
+GitHub Actions on the main branch passes every job. The test job runs ruff and the test suite on Python 3.11 and 3.12 (39 tests, all offline with no key or network). The evaluation job runs the offline gate. The deployment job runs ansible-lint, builds the image, applies the playbook to the runner, applies it again and requires zero changes as an idempotence check, and then calls the health endpoint and posts a generated table to `/audit` on the deployed container. The Jenkins job boots the controller from its configuration file, confirms that the pipeline job exists and passes the `Jenkinsfile` through Jenkins' declarative linter. This proves the controller setup and the pipeline syntax, but the pipeline stages are not executed inside Jenkins, since the same steps run in the other jobs.
+
+## Real-model comparison: pending
+
+The comparison the repository is built for runs the three agents on a Groq-hosted model through the same evaluation, with errors and rate-limit failures scored as schema-invalid runs. That pilot has not produced results yet, so this brief reports no real-model numbers.
+
+# What the results mean in practice
+
+For a team choosing an agent framework, this project supplies the harness rather than the verdict. The three integrations are shown to carry the same tools, the same schema and the same scoring, so a real-model run will compare frameworks on equal terms. The call counts already show a structural difference. A framework whose loop runs one tool per model call is likely to need several times more model calls than one that batches tool calls. The offline results do not say which framework audits data best, and they do not say whether an agent beats the rules baseline.
+
+The baseline sets a high bar on this data. It needs no model, runs in about 0.02 s per table and misses only subtle low-severity missingness, so an agent earns its extra cost only by catching issues like those without adding false alarms. The delivery path is the other practical result. The same gate runs in Jenkins and in GitHub Actions, and the Ansible role deploys idempotently.
+
+# Limitations and next steps
+
+- *No real-model results yet.* Offline numbers only show that the integrations are wired correctly. The Groq pilot is the next step.
+- *Offline agreement is checked in tests, not by the gate.* The gate checks schema validity and the baseline F1. Agent-baseline equality is asserted by a unit test per framework on one high-severity table, and the committed run shows it on all 15.
+- *Small suite.* Fifteen tables and 48 issues give wide intervals. Only three tables are clean, so the absence of false alarms is weak evidence, and a real-model run would need more replicates to separate close frameworks.
+- *Clean synthetic issues and a baseline that knows the domain.* The planted issues are unambiguous so that ground truth is exact, while real extracts mix problems in one column. The baseline's thresholds and range rules were written for this schema and would need retuning elsewhere. The agents use the same range rules through the tools.
+
+# How to run it
+
+`pip install -e ".[dev]"`, then `pytest`, `adq evaluate --mode offline --gate ci/eval_baseline.json` and `adq serve`. With `GROQ_API_KEY` set, `adq evaluate --mode groq` runs the real-model comparison.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -115,8 +115,9 @@ It never touches the DataFrame. Everything it knows arrives through the framewor
 message passing and output handling.
 
 **So offline mode tests plumbing, not model quality.** By construction an offline agent should match
-the rules baseline exactly, and any gap would mean a broken integration. That is what the CI gate
-checks.
+the rules baseline exactly, and any gap would mean a broken integration. A unit test checks that match on
+the committed results. The CI gate itself fails the build when any report is schema-invalid or when
+the rules-baseline F1 drops below the stored baseline.
 
 ### Offline run and rules baseline (committed, `docs/results/offline_*`)
 
@@ -124,10 +125,10 @@ Suite: 15 tables of 1,200 rows (four per severity plus three clean), 48 planted 
 
 | Auditor | Precision | Recall | F1 (95% CI) | Schema-valid | False alarms on clean tables | Median latency per table | LLM calls per table | Tool calls per table |
 |---|---|---|---|---|---|---|---|---|
-| rules baseline | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.028 s | 0 | 20.3 |
-| PydanticAI (offline) | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.068 s | 3.0 | 20.3 |
-| CrewAI (offline) | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.099 s | 22.3 | 20.3 |
-| AutoGen (offline) | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.191 s | 4.0 | 20.3 |
+| rules baseline | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.021 s | 0 | 20.3 |
+| PydanticAI (offline) | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.055 s | 3.0 | 20.3 |
+| CrewAI (offline) | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.085 s | 22.3 | 20.3 |
+| AutoGen (offline) | 1.000 | 0.958 | 0.979 (0.945 to 1.000) | 1.00 | 0 of 3 tables | 0.077 s | 4.0 | 20.3 |
 
 ![Offline F1](docs/results/offline_f1.png)
 
@@ -148,8 +149,8 @@ What these numbers say:
 
 ### Real-model comparison (pending a Groq key)
 
-**Not run yet.** There is no API key on the machine that produced this repo, so no real-model numbers
-are reported anywhere in it. To run the comparison:
+**No results yet.** A small free-tier pilot (`--pilot`, resumable through `--cache`) is set up but has
+not finished a run within the daily token quota, so no real-model numbers are reported anywhere in this repo. To run the comparison:
 
 ```bash
 export GROQ_API_KEY=...            # or put it in .env
