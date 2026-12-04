@@ -1,0 +1,10 @@
+---
+profile: production
+exclude_paths:
+  - .github/
+  - jenkins/
+  - docs/
+  - src/
+  - tests/
+  - ci/
+  - ansible/inventory/remote.example.yml

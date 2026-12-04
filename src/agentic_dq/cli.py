@@ -1,0 +1,110 @@
+"""``adq`` command line: generate, audit, evaluate, serve."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+FRAMEWORKS = ["rules_baseline", "pydantic_ai", "crewai", "autogen"]
+
+
+def cmd_generate(a: argparse.Namespace) -> int:
+    from .datasets import benchmark_suite, write_suite
+
+    suite = benchmark_suite(seed=a.seed, replicates=a.replicates, n_clean=a.n_clean,
+                            n_rows=a.rows)
+    out = write_suite(suite, a.out)
+    print(f"wrote {len(suite)} datasets and ground_truth.json to {out}")
+    return 0
+
+
+def cmd_audit(a: argparse.Namespace) -> int:
+    import pandas as pd
+
+    from .agents import run_auditor
+
+    df = pd.read_csv(a.csv)
+    run = run_auditor(a.framework, df, mode=a.mode, model=a.model)
+    print(run.report.model_dump_json(indent=2))
+    print(f"# llm_calls={run.llm_calls} tool_calls={run.tool_calls}", file=sys.stderr)
+    return 0
+
+
+def cmd_evaluate(a: argparse.Namespace) -> int:
+    from .evaluate import check_gate, evaluate, write_gate_baseline, write_outputs
+
+    frameworks = a.frameworks.split(",") if a.frameworks else None
+    result = evaluate(mode=a.mode, frameworks=frameworks, model=a.model, seed=a.seed,
+                      replicates=a.replicates, n_clean=a.n_clean, n_rows=a.rows,
+                      n_boot=a.n_boot, limit=a.limit, verbose=a.verbose)
+    paths = write_outputs(result, a.out)
+    print(Path(paths["md"]).read_text())
+    if a.update_gate:
+        write_gate_baseline(result, a.update_gate)
+        print(f"gate baseline written to {a.update_gate}")
+    if a.gate:
+        problems = check_gate(result, a.gate)
+        if problems:
+            print("GATE FAILED:\n  " + "\n  ".join(problems))
+            return 1
+        print("gate passed")
+    return 0
+
+
+def cmd_serve(a: argparse.Namespace) -> int:
+    import uvicorn
+
+    uvicorn.run("agentic_dq.api:app", host=a.host, port=a.port)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="adq", description="Agentic data-quality auditing")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def suite_args(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--seed", type=int, default=7)
+        sp.add_argument("--replicates", type=int, default=4)
+        sp.add_argument("--n-clean", type=int, default=3)
+        sp.add_argument("--rows", type=int, default=1200)
+
+    g = sub.add_parser("generate", help="write the synthetic suite as CSV + ground truth")
+    g.add_argument("--out", default="data/suite")
+    suite_args(g)
+    g.set_defaults(func=cmd_generate)
+
+    au = sub.add_parser("audit", help="audit one CSV")
+    au.add_argument("--csv", required=True)
+    au.add_argument("--framework", default="rules_baseline", choices=FRAMEWORKS)
+    au.add_argument("--mode", default="offline", choices=["offline", "groq"])
+    au.add_argument("--model", default=None, help="Groq model name (default from ADQ_MODEL)")
+    au.set_defaults(func=cmd_audit)
+
+    ev = sub.add_parser("evaluate", help="score all frameworks against ground truth")
+    ev.add_argument("--mode", default="offline", choices=["offline", "groq"])
+    ev.add_argument("--frameworks", default=None, help="comma list, default all four")
+    ev.add_argument("--model", default=None)
+    ev.add_argument("--out", default="docs/results")
+    ev.add_argument("--n-boot", type=int, default=2000)
+    ev.add_argument("--limit", type=int, default=None, help="only the first N datasets")
+    ev.add_argument("--gate", default=None, help="gate spec JSON; exit 1 on violation")
+    ev.add_argument("--update-gate", default=None, help="write a new gate spec JSON")
+    ev.add_argument("--verbose", action="store_true")
+    suite_args(ev)
+    ev.set_defaults(func=cmd_evaluate)
+
+    sv = sub.add_parser("serve", help="run the FastAPI service")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8000)
+    sv.set_defaults(func=cmd_serve)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

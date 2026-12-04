@@ -1,0 +1,13 @@
+---
+# Template for a remote Ubuntu host over SSH. Copy, fill in, and pass with -i.
+# The target needs Python 3 and the "docker" Python package for community.docker.
+all:
+  children:
+    adq_api:
+      hosts:
+        adq-host-1:
+          ansible_host: 203.0.113.10
+          ansible_user: ubuntu
+          adq_api_become: true
+          adq_api_pull_image: true
+          adq_api_image: ghcr.io/example/agentic-dq:latest

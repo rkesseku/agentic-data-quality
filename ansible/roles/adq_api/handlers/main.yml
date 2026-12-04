@@ -1,0 +1,11 @@
+---
+- name: Restart adq api container
+  community.docker.docker_container:
+    name: "{{ adq_api_container_name }}"
+    image: "{{ adq_api_image }}"
+    state: started
+    restart: true
+    restart_policy: unless-stopped
+    env_file: "{{ adq_api_base_dir }}/adq.env"
+    published_ports:
+      - "{{ adq_api_bind_address }}:{{ adq_api_port }}:8000"

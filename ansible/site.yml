@@ -1,0 +1,6 @@
+---
+- name: Deploy the agentic-data-quality API
+  hosts: adq_api
+  gather_facts: true
+  roles:
+    - role: adq_api

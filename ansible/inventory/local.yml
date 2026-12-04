@@ -1,0 +1,9 @@
+---
+# Deploy to the machine running Ansible (GitHub Actions runner or the Jenkins container).
+all:
+  children:
+    adq_api:
+      hosts:
+        localhost:
+          ansible_connection: local
+          ansible_python_interpreter: "{{ ansible_playbook_python }}"

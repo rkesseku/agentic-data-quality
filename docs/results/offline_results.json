@@ -1,0 +1,3140 @@
+{
+  "mode": "offline",
+  "model": "scripted (offline)",
+  "suite": {
+    "seed": 7,
+    "replicates": 4,
+    "n_clean": 3,
+    "n_rows": 1200,
+    "datasets": [
+      "low_00",
+      "low_01",
+      "low_02",
+      "low_03",
+      "medium_00",
+      "medium_01",
+      "medium_02",
+      "medium_03",
+      "high_00",
+      "high_01",
+      "high_02",
+      "high_03",
+      "clean_00",
+      "clean_01",
+      "clean_02"
+    ],
+    "n_planted": 48
+  },
+  "metrics": {
+    "rules_baseline": {
+      "n_datasets": 15,
+      "tp": 46,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787,
+      "ci95": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.8958,
+          1.0
+        ],
+        "f1": [
+          0.9451,
+          1.0
+        ]
+      },
+      "schema_valid_rate": 1.0,
+      "clean_false_alarms_mean": 0.0,
+      "clean_datasets_with_any_alarm": 0,
+      "n_clean": 3,
+      "recall_by_issue_type": {
+        "category_drift": 1.0,
+        "constant_column": 1.0,
+        "date_logic": 1.0,
+        "duplicate_id": 1.0,
+        "missingness": 0.6,
+        "out_of_range": 1.0,
+        "unit_mismatch": 1.0
+      },
+      "recall_by_severity": {
+        "high": 1.0,
+        "low": 0.875,
+        "medium": 1.0
+      },
+      "latency_s_median": 0.028,
+      "latency_s_mean": 0.029,
+      "llm_calls_mean": 0.0,
+      "tokens_mean": 0.0,
+      "tool_calls_mean": 20.33,
+      "errors": []
+    },
+    "pydantic_ai": {
+      "n_datasets": 15,
+      "tp": 46,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787,
+      "ci95": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.8958,
+          1.0
+        ],
+        "f1": [
+          0.9451,
+          1.0
+        ]
+      },
+      "schema_valid_rate": 1.0,
+      "clean_false_alarms_mean": 0.0,
+      "clean_datasets_with_any_alarm": 0,
+      "n_clean": 3,
+      "recall_by_issue_type": {
+        "category_drift": 1.0,
+        "constant_column": 1.0,
+        "date_logic": 1.0,
+        "duplicate_id": 1.0,
+        "missingness": 0.6,
+        "out_of_range": 1.0,
+        "unit_mismatch": 1.0
+      },
+      "recall_by_severity": {
+        "high": 1.0,
+        "low": 0.875,
+        "medium": 1.0
+      },
+      "latency_s_median": 0.068,
+      "latency_s_mean": 0.171,
+      "llm_calls_mean": 3.0,
+      "tokens_mean": null,
+      "tool_calls_mean": 20.33,
+      "errors": []
+    },
+    "crewai": {
+      "n_datasets": 15,
+      "tp": 46,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787,
+      "ci95": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.8958,
+          1.0
+        ],
+        "f1": [
+          0.9451,
+          1.0
+        ]
+      },
+      "schema_valid_rate": 1.0,
+      "clean_false_alarms_mean": 0.0,
+      "clean_datasets_with_any_alarm": 0,
+      "n_clean": 3,
+      "recall_by_issue_type": {
+        "category_drift": 1.0,
+        "constant_column": 1.0,
+        "date_logic": 1.0,
+        "duplicate_id": 1.0,
+        "missingness": 0.6,
+        "out_of_range": 1.0,
+        "unit_mismatch": 1.0
+      },
+      "recall_by_severity": {
+        "high": 1.0,
+        "low": 0.875,
+        "medium": 1.0
+      },
+      "latency_s_median": 0.099,
+      "latency_s_mean": 0.524,
+      "llm_calls_mean": 22.33,
+      "tokens_mean": null,
+      "tool_calls_mean": 20.33,
+      "errors": []
+    },
+    "autogen": {
+      "n_datasets": 15,
+      "tp": 46,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787,
+      "ci95": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.8958,
+          1.0
+        ],
+        "f1": [
+          0.9451,
+          1.0
+        ]
+      },
+      "schema_valid_rate": 1.0,
+      "clean_false_alarms_mean": 0.0,
+      "clean_datasets_with_any_alarm": 0,
+      "n_clean": 3,
+      "recall_by_issue_type": {
+        "category_drift": 1.0,
+        "constant_column": 1.0,
+        "date_logic": 1.0,
+        "duplicate_id": 1.0,
+        "missingness": 0.6,
+        "out_of_range": 1.0,
+        "unit_mismatch": 1.0
+      },
+      "recall_by_severity": {
+        "high": 1.0,
+        "low": 0.875,
+        "medium": 1.0
+      },
+      "latency_s_median": 0.191,
+      "latency_s_mean": 0.208,
+      "llm_calls_mean": 4.0,
+      "tokens_mean": null,
+      "tool_calls_mean": 20.33,
+      "errors": []
+    }
+  },
+  "runs": {
+    "rules_baseline": [
+      {
+        "framework": "rules_baseline",
+        "dataset": "low_00",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.035,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "low_01",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.03,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "low_02",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.027,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "low_03",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.027,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "medium_00",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.026,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "missingness",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "medium_01",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.032,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "medium_02",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.032,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "missingness",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "medium_03",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.027,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "high_00",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.026,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "missingness"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "high_01",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.031,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "date_logic",
+          "out_of_range",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "high_02",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.026,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "high_03",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.026,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "clean_00",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.029,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "clean_01",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.032,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "rules_baseline",
+        "dataset": "clean_02",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.028,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      }
+    ],
+    "pydantic_ai": [
+      {
+        "framework": "pydantic_ai",
+        "dataset": "low_00",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 1.533,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "low_01",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.068,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "low_02",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.068,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "low_03",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.132,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "medium_00",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.065,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "missingness",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "medium_01",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.067,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "medium_02",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.071,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "missingness",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "medium_03",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.067,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "high_00",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.068,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "missingness"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "high_01",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.074,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "date_logic",
+          "out_of_range",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "high_02",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.067,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "high_03",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.067,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "clean_00",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.07,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "clean_01",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.072,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "pydantic_ai",
+        "dataset": "clean_02",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.071,
+        "llm_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      }
+    ],
+    "crewai": [
+      {
+        "framework": "crewai",
+        "dataset": "low_00",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 6.287,
+        "llm_calls": 23,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "low_01",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.116,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "low_02",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.114,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "low_03",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.117,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "medium_00",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.117,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "missingness",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "medium_01",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.085,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "medium_02",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.085,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "missingness",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "medium_03",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.088,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "high_00",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.086,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "missingness"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "high_01",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.293,
+        "llm_calls": 23,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "date_logic",
+          "out_of_range",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "high_02",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.086,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "high_03",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.091,
+        "llm_calls": 22,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "crewai",
+        "dataset": "clean_00",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.094,
+        "llm_calls": 23,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "crewai",
+        "dataset": "clean_01",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.099,
+        "llm_calls": 23,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "crewai",
+        "dataset": "clean_02",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.103,
+        "llm_calls": 23,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      }
+    ],
+    "autogen": [
+      {
+        "framework": "autogen",
+        "dataset": "low_00",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.458,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "low_01",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.175,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "low_02",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.162,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "creatinine_mg_dl",
+            "out_of_range"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "low_03",
+        "severity": "low",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.182,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "medium_00",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.185,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "weight_kg",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "duplicate_id",
+          "missingness",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "medium_01",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.188,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "los_days",
+            "out_of_range"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "duplicate_id",
+          "out_of_range"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "medium_02",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.197,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "charges_usd",
+            "missingness"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "glucose_mg_dl",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "constant_column",
+          "date_logic",
+          "missingness",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "medium_03",
+        "severity": "medium",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.191,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "high_00",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.176,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "truth": [
+          [
+            "creatinine_mg_dl",
+            "missingness"
+          ],
+          [
+            "dx_code",
+            "category_drift"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "missingness"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "high_01",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.21,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "age",
+            "out_of_range"
+          ],
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "date_logic",
+          "out_of_range",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "high_02",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.197,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "truth": [
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "payer",
+            "constant_column"
+          ],
+          [
+            "sex",
+            "category_drift"
+          ],
+          [
+            "weight_kg",
+            "unit_mismatch"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "duplicate_id",
+          "unit_mismatch"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "high_03",
+        "severity": "high",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.226,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 20,
+        "predicted": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "truth": [
+          [
+            "discharge_date",
+            "date_logic"
+          ],
+          [
+            "encounter_id",
+            "duplicate_id"
+          ],
+          [
+            "facility_id",
+            "constant_column"
+          ],
+          [
+            "payer",
+            "category_drift"
+          ]
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "found_types": [
+          "category_drift",
+          "constant_column",
+          "date_logic",
+          "duplicate_id"
+        ]
+      },
+      {
+        "framework": "autogen",
+        "dataset": "clean_00",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.207,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "autogen",
+        "dataset": "clean_01",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.193,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      },
+      {
+        "framework": "autogen",
+        "dataset": "clean_02",
+        "severity": "none",
+        "valid": true,
+        "error": null,
+        "latency_s": 0.177,
+        "llm_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "tool_calls": 21,
+        "predicted": [],
+        "truth": [],
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "found_types": []
+      }
+    ]
+  }
+}

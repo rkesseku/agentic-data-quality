@@ -1,0 +1,12 @@
+{
+  "rules_baseline_f1": 0.9787,
+  "f1_tolerance": 0.0,
+  "min_schema_valid_rate": 1.0,
+  "suite": {
+    "seed": 7,
+    "replicates": 4,
+    "n_clean": 3,
+    "n_rows": 1200,
+    "n_planted": 48
+  }
+}

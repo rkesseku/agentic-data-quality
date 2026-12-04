@@ -1,0 +1,27 @@
+# Local Jenkins with the agentic-data-quality pipeline preloaded.
+#   cd jenkins
+#   JENKINS_ADMIN_PASSWORD=<choose one> docker compose up -d --build
+#   open http://localhost:8080 and run the "agentic-data-quality" job
+services:
+  jenkins:
+    build: .
+    # Root so the pipeline can use the host Docker socket without matching group ids.
+    # Fine for a local demo controller, not for a shared one.
+    user: root
+    ports:
+      - "8080:8080"
+    environment:
+      JENKINS_ADMIN_ID: admin
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD}
+      # Defaults to the repository mounted below. Point it at a git URL to build a remote.
+      ADQ_REPO_URL: ${ADQ_REPO_URL:-file:///repo}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ..:/repo:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  jenkins_home:

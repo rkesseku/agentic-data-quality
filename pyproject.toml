@@ -1,0 +1,72 @@
+[project]
+name = "agentic-data-quality"
+version = "0.1.0"
+description = "Data-quality auditing agents in PydanticAI, CrewAI and AutoGen on shared tools, scored against planted ground truth."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [
+    { name = "Reagan Kesseku", email = "reagankesseku@gmail.com" }
+]
+license = { text = "MIT" }
+keywords = ["data-quality", "agents", "pydantic-ai", "crewai", "autogen", "llm", "evaluation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+]
+
+dependencies = [
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "matplotlib>=3.8",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "pydantic-ai-slim[groq,openai]>=1.0",
+    "crewai[litellm]>=1.0",
+    "autogen-agentchat>=0.4",
+    "autogen-ext[openai]>=0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+adq = "agentic_dq.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rkesseku/agentic-data-quality"
+Repository = "https://github.com/rkesseku/agentic-data-quality"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agentic_dq*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]

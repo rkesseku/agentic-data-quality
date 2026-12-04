@@ -1,0 +1,15 @@
+---
+galaxy_info:
+  role_name: adq_api
+  author: Reagan Kesseku
+  description: Deploy the agentic-data-quality API as a Docker container with a health check.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - all
+    - name: Debian
+      versions:
+        - all
+dependencies: []

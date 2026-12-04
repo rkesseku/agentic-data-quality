@@ -1,0 +1,76 @@
+---
+- name: Check whether Docker is installed
+  ansible.builtin.command: docker --version
+  register: adq_api_docker_version
+  changed_when: false
+  failed_when: false
+
+- name: Install Docker when it is missing
+  when:
+    - adq_api_install_docker | bool
+    - adq_api_docker_version.rc != 0
+  become: true
+  block:
+    - name: Install the docker.io package
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Start and enable the Docker service
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+- name: Create the service directory
+  ansible.builtin.file:
+    path: "{{ adq_api_base_dir }}"
+    state: directory
+    owner: "{{ adq_api_owner }}"
+    mode: "0750"
+  become: "{{ adq_api_become | bool }}"
+
+- name: Render the service environment file
+  ansible.builtin.template:
+    src: adq.env.j2
+    dest: "{{ adq_api_base_dir }}/adq.env"
+    owner: "{{ adq_api_owner }}"
+    mode: "0600"
+  become: "{{ adq_api_become | bool }}"
+  no_log: "{{ adq_api_groq_api_key | length > 0 }}"
+  notify: Restart adq api container
+
+- name: Pull the API image from its registry
+  community.docker.docker_image:
+    name: "{{ adq_api_image }}"
+    source: pull
+  when: adq_api_pull_image | bool
+
+- name: Run the API container
+  community.docker.docker_container:
+    name: "{{ adq_api_container_name }}"
+    image: "{{ adq_api_image }}"
+    state: started
+    restart_policy: unless-stopped
+    env_file: "{{ adq_api_base_dir }}/adq.env"
+    published_ports:
+      - "{{ adq_api_bind_address }}:{{ adq_api_port }}:8000"
+
+- name: Apply pending container restarts before the health check
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait until /health reports ok
+  ansible.builtin.uri:
+    url: "http://{{ adq_api_health_host }}:{{ adq_api_port }}/health"
+    return_content: true
+  register: adq_api_health
+  until: >-
+    adq_api_health.status == 200 and
+    (adq_api_health.json | default({})).get('status') == 'ok'
+  retries: "{{ adq_api_health_retries }}"
+  delay: "{{ adq_api_health_delay }}"
+
+- name: Show the service status
+  ansible.builtin.debug:
+    msg: "adq api {{ adq_api_health.json.version }} is healthy (mode {{ adq_api_health.json.mode }})"

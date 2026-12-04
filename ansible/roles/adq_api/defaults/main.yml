@@ -1,0 +1,30 @@
+---
+# Container image to run. CI and Jenkins build it locally before the play runs.
+adq_api_image: agentic-dq:latest
+# Set true to pull adq_api_image from a registry instead of using a local build.
+adq_api_pull_image: false
+adq_api_container_name: adq-api
+
+# Where the rendered env file lives on the target.
+adq_api_base_dir: /opt/agentic-dq
+adq_api_owner: "{{ ansible_user_id }}"
+# Use privilege escalation for files under adq_api_base_dir.
+adq_api_become: false
+
+# Install Docker from distribution packages when it is missing (Debian/Ubuntu).
+adq_api_install_docker: true
+
+# Network. Bind to loopback by default; use 0.0.0.0 when the health check comes from
+# another network namespace (for example Jenkins running in a container).
+adq_api_bind_address: 127.0.0.1
+adq_api_port: 8000
+adq_api_health_host: 127.0.0.1
+adq_api_health_retries: 30
+adq_api_health_delay: 2
+
+# Service configuration written to the env file.
+adq_api_mode: offline
+adq_api_default_framework: rules_baseline
+adq_api_model: openai/gpt-oss-120b
+# Read from the controller environment so it never lands in the repository.
+adq_api_groq_api_key: "{{ lookup('ansible.builtin.env', 'GROQ_API_KEY', default='') }}"

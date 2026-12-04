@@ -1,0 +1,35 @@
+jenkins:
+  systemMessage: "agentic-data-quality: local Jenkins configured as code"
+  numExecutors: 2
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "${JENKINS_URL:-http://localhost:8080/}"
+
+jobs:
+  - script: >
+      pipelineJob('agentic-data-quality') {
+        description('Lint, offline tests, offline evaluation gate, Docker build and Ansible deploy')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${ADQ_REPO_URL:-file:///repo}') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }
