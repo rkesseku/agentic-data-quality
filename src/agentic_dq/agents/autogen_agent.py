@@ -30,25 +30,25 @@ from autogen_core.models import (
 from autogen_core.tools import FunctionTool
 from autogen_ext.models.replay import ReplayChatCompletionClient
 
-from ..schema import AuditReport
+from ..schema import AuditReport, IssueType
 from ..tools import TOOL_DESCRIPTIONS, Toolbox
 from . import scripted
 from .base import (
-    GROQ_BASE_URL,
+    CLIENT_TIMEOUT_S,
     GROQ_MAX_RETRIES,
     REPORT_FORMAT,
     SYSTEM_PROMPT,
     AgentRun,
+    endpoint,
     extract_json,
-    groq_key,
     groq_model_name,
     parse_report,
 )
 
+ALLOWED_TYPES = ", ".join(t.value for t in IssueType)
 CRITIC_PROMPT = f"""You review a data-quality report written by an analyst.
 Check every issue against the tool evidence the analyst quoted. Drop issues the evidence does
-not support, correct issue_type names to the allowed set (missingness, out_of_range,
-duplicate_id, date_logic, unit_mismatch, category_drift, constant_column) and keep exact
+not support, correct issue_type names to the allowed set ({ALLOWED_TYPES}) and keep exact
 column names. {REPORT_FORMAT} Write the corrected JSON, then the word APPROVED on its own line."""
 
 
@@ -131,8 +131,17 @@ def make_tools(tb: Toolbox) -> list[FunctionTool]:
     def constant_check() -> str:
         return tb.constant_check()
 
+    def sample_rows(columns: str = "", n: int = 20) -> str:
+        return tb.sample_rows(columns, n)
+
+    def crosstab(row_column: str, col_column: str) -> str:
+        return tb.crosstab(row_column, col_column)
+
+    def group_summary(column: str, by: str) -> str:
+        return tb.group_summary(column, by)
+
     fns = [schema_summary, missingness_report, range_check, unit_check, duplicate_check,
-           date_logic_check, drift_check, constant_check]
+           date_logic_check, drift_check, constant_check, sample_rows, crosstab, group_summary]
     return [FunctionTool(f, description=TOOL_DESCRIPTIONS[f.__name__], name=f.__name__)
             for f in fns]
 
@@ -145,10 +154,12 @@ def make_clients(mode: str, model: str | None):
     info = ModelInfo(vision=False, function_calling=True, json_output=True, family="unknown",
                      structured_output=True)
 
+    base_url, key = endpoint()
+
     def client():
-        return OpenAIChatCompletionClient(model=groq_model_name(model), base_url=GROQ_BASE_URL,
-                                          api_key=groq_key(), model_info=info, temperature=0.0,
-                                          max_retries=GROQ_MAX_RETRIES)
+        return OpenAIChatCompletionClient(model=groq_model_name(model), base_url=base_url,
+                                          api_key=key, model_info=info, temperature=0.0,
+                                          max_retries=GROQ_MAX_RETRIES, timeout=CLIENT_TIMEOUT_S)
 
     return client(), client()
 

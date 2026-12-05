@@ -22,15 +22,16 @@ from crewai import LLM, Agent, BaseLLM, Crew, Process, Task  # noqa: E402
 from crewai.tools import BaseTool  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
-from ..schema import AuditReport  # noqa: E402
+from ..schema import AuditReport, IssueType  # noqa: E402
 from ..tools import TOOL_DESCRIPTIONS, Toolbox  # noqa: E402
 from . import scripted  # noqa: E402
 from .base import (  # noqa: E402
+    CLIENT_TIMEOUT_S,
     GROQ_MAX_RETRIES,
     REPORT_FORMAT,
     SYSTEM_PROMPT,
     AgentRun,
-    groq_key,
+    endpoint,
     groq_model_name,
     parse_report,
 )
@@ -47,7 +48,7 @@ class NoArgs(BaseModel):
 
 
 class ColumnArgs(BaseModel):
-    column: str = Field(description="Exact column name.")
+    column: str = Field(description="Exact column name, or all.")
 
 
 class IdArgs(BaseModel):
@@ -59,10 +60,26 @@ class DateArgs(BaseModel):
     end_column: str = Field(default="discharge_date")
 
 
+class SampleArgs(BaseModel):
+    columns: str = Field(default="", description="Comma-separated column names.")
+    n: int = Field(default=20, description="Number of rows, at most 30.")
+
+
+class CrosstabArgs(BaseModel):
+    row_column: str = Field(description="First categorical column.")
+    col_column: str = Field(description="Second categorical column.")
+
+
+class GroupArgs(BaseModel):
+    column: str = Field(description="Numeric column.")
+    by: str = Field(description="Grouping column.")
+
+
 ARG_SCHEMAS: dict[str, type[BaseModel]] = {
     "schema_summary": NoArgs, "missingness_report": NoArgs, "constant_check": NoArgs,
     "range_check": ColumnArgs, "unit_check": ColumnArgs, "drift_check": ColumnArgs,
-    "duplicate_check": IdArgs, "date_logic_check": DateArgs,
+    "duplicate_check": IdArgs, "date_logic_check": DateArgs, "sample_rows": SampleArgs,
+    "crosstab": CrosstabArgs, "group_summary": GroupArgs,
 }
 
 
@@ -138,9 +155,9 @@ def make_llms(mode: str, model: str | None):
     if mode == "offline":
         return ScriptedCrewLLM(), ScriptedCrewLLM()
     name = f"groq/{groq_model_name(model)}"
-    key = groq_key()
-    return tuple(LLM(model=name, api_key=key, temperature=0.0, num_retries=GROQ_MAX_RETRIES)
-                 for _ in range(2))
+    base_url, key = endpoint()
+    return tuple(LLM(model=name, api_key=key, base_url=base_url, temperature=0.0,
+                     num_retries=GROQ_MAX_RETRIES, timeout=CLIENT_TIMEOUT_S) for _ in range(2))
 
 
 def build_crew(tb: Toolbox, mode: str, model: str | None) -> tuple[Crew, list[Any]]:
@@ -151,9 +168,8 @@ def build_crew(tb: Toolbox, mode: str, model: str | None) -> tuple[Crew, list[An
     reviewer = Agent(role=REVIEWER_ROLE,
                      goal="Return a corrected report that only keeps supported issues.",
                      backstory="You review data-quality findings and keep only those backed by "
-                               "the quoted evidence. Allowed issue_type values: missingness, "
-                               "out_of_range, duplicate_id, date_logic, unit_mismatch, "
-                               "category_drift, constant_column.",
+                               "the quoted evidence. Allowed issue_type values: "
+                               + ", ".join(t.value for t in IssueType) + ".",
                      tools=[], llm=reviewer_llm, max_iter=5, allow_delegation=False,
                      verbose=False)
     profile = Task(description="Audit the dataset with the tools. " + REPORT_FORMAT,

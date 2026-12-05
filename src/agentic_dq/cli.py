@@ -46,7 +46,8 @@ def cmd_evaluate(a: argparse.Namespace) -> int:
     result = evaluate(mode=a.mode, frameworks=frameworks, model=a.model, seed=a.seed,
                       replicates=a.replicates, n_clean=a.n_clean, n_rows=a.rows,
                       n_boot=a.n_boot, limit=a.limit, verbose=a.verbose,
-                      datasets=_dataset_list(a), cache=a.cache)
+                      datasets=_dataset_list(a), cache=a.cache, tier=a.tier, runs=a.runs,
+                      llm_cache=a.llm_cache, replay_only=a.replay_only)
     paths = write_outputs(result, a.out)
     print(Path(paths["md"]).read_text())
     if result.get("partial"):
@@ -63,6 +64,23 @@ def cmd_evaluate(a: argparse.Namespace) -> int:
             print("GATE FAILED:\n  " + "\n  ".join(problems))
             return 1
         print("gate passed")
+    return 0
+
+
+def cmd_compare(a: argparse.Namespace) -> int:
+    from .compare import run_comparison
+
+    result = run_comparison(
+        models=a.models.split(","), tiers=a.tiers.split(","),
+        frameworks=a.frameworks.split(",") if a.frameworks else None, runs=a.runs,
+        replicates=a.replicates, n_clean=a.n_clean, n_rows=a.rows, seed=a.seed,
+        datasets=a.datasets.split(",") if a.datasets else None, cache_dir=a.cache_dir,
+        out_dir=a.out, replay_only=a.replay_only, n_boot=a.n_boot, verbose=a.verbose,
+        write=not a.no_write)
+    if not a.no_write:
+        print((Path(a.out) / "comparison.md").read_text())
+    if not result["complete"]:
+        print("PARTIAL: rerun the same command later to continue from the caches.")
     return 0
 
 
@@ -109,9 +127,33 @@ def build_parser() -> argparse.ArgumentParser:
                     help="small free-tier suite: low_00, medium_00, high_00, clean_00")
     ev.add_argument("--cache", default=None,
                     help="JSON-lines file of finished runs; reruns skip them (resumable)")
+    ev.add_argument("--tier", default="structural", choices=["structural", "semantic"])
+    ev.add_argument("--runs", type=int, default=1, help="audits per table and agent")
+    ev.add_argument("--llm-cache", default=None,
+                    help="JSON-lines response cache for the Groq proxy (reruns are free)")
+    ev.add_argument("--replay-only", action="store_true",
+                    help="serve model calls only from --llm-cache; never call Groq")
     ev.add_argument("--verbose", action="store_true")
     suite_args(ev)
     ev.set_defaults(func=cmd_evaluate)
+
+    cp = sub.add_parser("compare", help="rules vs agents per tier and model (real models)")
+    cp.add_argument("--models", default="openai/gpt-oss-120b,openai/gpt-oss-20b")
+    cp.add_argument("--tiers", default="structural,semantic")
+    cp.add_argument("--frameworks", default=None, help="comma list of agents, default all three")
+    cp.add_argument("--runs", type=int, default=1)
+    cp.add_argument("--datasets", default=None, help="comma list of table names (both tiers)")
+    cp.add_argument("--cache-dir", default="docs/results/cache")
+    cp.add_argument("--out", default="docs/results")
+    cp.add_argument("--replay-only", action="store_true")
+    cp.add_argument("--no-write", action="store_true", help="run and cache, write nothing")
+    cp.add_argument("--n-boot", type=int, default=2000)
+    cp.add_argument("--verbose", action="store_true")
+    cp.add_argument("--seed", type=int, default=7)
+    cp.add_argument("--replicates", type=int, default=1, help="tables per severity per tier")
+    cp.add_argument("--n-clean", type=int, default=1)
+    cp.add_argument("--rows", type=int, default=1200)
+    cp.set_defaults(func=cmd_compare)
 
     sv = sub.add_parser("serve", help="run the FastAPI service")
     sv.add_argument("--host", default="127.0.0.1")

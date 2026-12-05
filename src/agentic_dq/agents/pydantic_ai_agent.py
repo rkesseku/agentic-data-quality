@@ -24,9 +24,16 @@ from pydantic_ai.messages import (
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from ..schema import AuditReport
-from ..tools import Toolbox
+from ..tools import TOOL_DESCRIPTIONS, Toolbox
 from . import scripted
-from .base import GROQ_MAX_RETRIES, SYSTEM_PROMPT, AgentRun, groq_key, groq_model_name
+from .base import (
+    CLIENT_TIMEOUT_S,
+    GROQ_MAX_RETRIES,
+    SYSTEM_PROMPT,
+    AgentRun,
+    endpoint,
+    groq_model_name,
+)
 
 
 # Tools take the Toolbox through RunContext.deps, so one agent can audit any frame.
@@ -72,8 +79,23 @@ def constant_check(ctx: RunContext[Toolbox]) -> str:
     return ctx.deps.constant_check()
 
 
+def sample_rows(ctx: RunContext[Toolbox], columns: str = "", n: int = 20) -> str:
+    """Read a fixed sample of raw rows (at most 30). columns is a comma-separated list."""
+    return ctx.deps.sample_rows(columns, n)
+
+
+def crosstab(ctx: RunContext[Toolbox], row_column: str, col_column: str) -> str:
+    """Counts of each combination of two categorical columns."""
+    return ctx.deps.crosstab(row_column, col_column)
+
+
+def group_summary(ctx: RunContext[Toolbox], column: str, by: str) -> str:
+    """Mean and 10th/50th/90th percentiles of a numeric column within each level of by."""
+    return ctx.deps.group_summary(column, by)
+
+
 TOOLS = [schema_summary, missingness_report, range_check, unit_check, duplicate_check,
-         date_logic_check, drift_check, constant_check]
+         date_logic_check, drift_check, constant_check, sample_rows, crosstab, group_summary]
 
 
 def scripted_model() -> FunctionModel:
@@ -101,13 +123,17 @@ def scripted_model() -> FunctionModel:
 
 
 def build_agent(model) -> Agent[Toolbox, AuditReport]:
+    # Tool descriptions come from the shared TOOL_DESCRIPTIONS so all frameworks see the same
+    # text (the docstrings above are for readers of this file).
     return Agent(
         model,
         deps_type=Toolbox,
         output_type=AuditReport,
         instructions=SYSTEM_PROMPT,
-        tools=[Tool(t, takes_ctx=True) for t in TOOLS],
+        tools=[Tool(t, takes_ctx=True, description=TOOL_DESCRIPTIONS[t.__name__])
+               for t in TOOLS],
         retries=3,
+        model_settings={"temperature": 0.0},
     )
 
 
@@ -118,7 +144,10 @@ def make_model(mode: str, model: str | None):
     from pydantic_ai.models.groq import GroqModel
     from pydantic_ai.providers.groq import GroqProvider
 
-    client = AsyncGroq(api_key=groq_key(), max_retries=GROQ_MAX_RETRIES)
+    base_url, key = endpoint()
+    # The Groq SDK appends /openai/v1/... itself, so it gets the proxy root.
+    client = AsyncGroq(api_key=key, base_url=base_url.removesuffix("/openai/v1"),
+                       max_retries=GROQ_MAX_RETRIES, timeout=CLIENT_TIMEOUT_S)
     return GroqModel(groq_model_name(model), provider=GroqProvider(groq_client=client))
 
 

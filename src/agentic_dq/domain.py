@@ -29,6 +29,8 @@ RANGE_RULES: dict[str, RangeRule] = {
     "creatinine_mg_dl": RangeRule(0.1, 20, "mg/dL", (88.4,), ("umol/L",)),
     "weight_kg": RangeRule(20, 300, "kg", (2.2046,), ("lb",)),
     "charges_usd": RangeRule(0, 2_000_000, "USD"),
+    # Only present in semantic-tier tables. No unit factor: g/dL and mmol/L values overlap.
+    "hemoglobin_g_dl": RangeRule(3, 25, "g/dL"),
 }
 
 ID_COLUMN = "encounter_id"

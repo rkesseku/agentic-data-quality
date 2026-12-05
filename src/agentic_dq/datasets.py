@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from .domain import BATCH_COLUMN, ID_COLUMN, RANGE_RULES
-from .schema import IssueType, Severity
+from .schema import STRUCTURAL_TYPES, IssueType, Severity
 
 # Fraction of rows affected by a planted issue, by severity.
 ROW_FRACTION = {Severity.LOW: 0.02, Severity.MEDIUM: 0.06, Severity.HIGH: 0.15}
@@ -171,7 +171,7 @@ def make_dataset(name: str, severity: Severity | None, seed: int, n_rows: int = 
     df = make_clean(n_rows, seed)
     planted: list[PlantedIssue] = []
     if severity is not None:
-        types = list(IssueType)
+        types = list(STRUCTURAL_TYPES)
         chosen = [types[i] for i in rng.choice(len(types), size=n_issues, replace=False)]
         used: set[str] = set()
         for issue in chosen:
