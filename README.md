@@ -8,6 +8,13 @@ against planted ground truth and a no-LLM rules baseline.** The repo also ships 
 a team would use for it. A Jenkins pipeline lints, tests, gates and builds it, and an Ansible role
 deploys the API container and checks its health.
 
+**Headline.** On a real model (gpt-oss-120b on Groq), a fixed-threshold rules baseline beat all
+three agent frameworks at finding structural data problems (F1 0.96 against 0.85 for the best agent,
+PydanticAI). Five of 24 agent audits failed outright, four of them on a malformed tool call. On issues that rules
+cannot see by design, such as a male patient coded on an obstetric delivery or a note that contradicts
+the coded age, every auditor found at most 2 of 9. The practical reading is to run rules first and treat
+an agent as a second reader, not a replacement. This is a pilot of 16 tables, so the intervals are wide.
+
 ## Why this exists
 
 Claims about agent frameworks are usually anecdotes from a single demo. A fair comparison needs three
@@ -147,23 +154,62 @@ What these numbers say:
 * Latency here is framework overhead around instant model replies. It is not a forecast of real-model
   latency, and it moves a little from run to run.
 
-### Real-model comparison (pending a Groq key)
+### Real-model comparison (gpt-oss-120b, committed, `docs/results/comparison.*`)
 
-**No results yet.** A small free-tier pilot (`--pilot`, resumable through `--cache`) is set up but has
-not finished a run within the daily token quota, so no real-model numbers are reported anywhere in this repo. To run the comparison:
+Each framework audited the same 8 tables with `openai/gpt-oss-120b` on Groq: one table per severity plus
+one clean table in each of two tiers. The **structural tier** plants issues that a range, rate or
+distribution check exposes. The **semantic tier** keeps every value valid on its own and plants problems
+that only show up when fields are read together (`src/agentic_dq/semantic.py`): a note that contradicts
+the coded age or discharge disposition, a treatment that makes no sense for the diagnosis, sex coded
+against an obstetric or prostate diagnosis, and hemoglobin sent in mmol/L but still inside the g/dL
+range. Every model response is cached, so `adq compare --models openai/gpt-oss-120b --replay-only`
+rebuilds the tables below without a key or any API calls.
+
+Structural tier (4 tables, 12 planted issues):
+
+| Auditor | Precision | Recall | F1 (95% CI) | Failed runs | False alarms on the clean table | LLM calls per table | Cost per table (USD) |
+|---|---|---|---|---|---|---|---|
+| rules baseline | 1.000 | 0.917 | 0.957 (0.857 to 1.000) | 0 of 4 | 0 | 0 | 0 |
+| PydanticAI | 0.786 | 0.917 | 0.846 (0.727 to 1.000) | 1 of 4 | 0 | 9.2 | 0.0043 |
+| AutoGen | 0.636 | 0.583 | 0.609 (0.000 to 0.889) | 1 of 4 | 0 | 9.0 | 0.0041 |
+| CrewAI | 0.381 | 0.667 | 0.485 (0.000 to 0.727) | 1 of 4 | 7 | 12.8 | 0.0061 |
+
+Semantic tier (4 tables, 9 planted issues):
+
+| Auditor | Precision | Recall | F1 (95% CI) | Failed runs | False alarms on the clean table | LLM calls per table | Cost per table (USD) |
+|---|---|---|---|---|---|---|---|
+| rules baseline | 0.000 | 0.000 | 0.000 | 0 of 4 | 1 | 0 | 0 |
+| PydanticAI | 0.111 | 0.111 | 0.111 (0.000 to 0.222) | 2 of 4 | 0 | 10.2 | 0.0056 |
+| AutoGen | 0.111 | 0.222 | 0.148 (0.000 to 0.222) | 0 of 4 | 3 | 14.2 | 0.0085 |
+| CrewAI | 0.000 | 0.000 | 0.000 | 0 of 4 | 4 | 12.0 | 0.0074 |
+
+What these numbers say:
+
+* **Rules win on structural issues.** The baseline found 11 of 12 planted issues with no false alarms.
+  PydanticAI matched its recall but added three false alarms, all missingness flags on columns with
+  ordinary background gaps. It never flagged category drift, which the rules caught.
+* **Tool-calling reliability decides the ranking as much as reasoning does.** Five of the 24 agent runs
+  failed outright. In four the model called a tool that does not exist (`json`, or a name with a leaked
+  channel token) and Groq rejected the request. In one the provider returned an empty reply. A failed run scores as missing every planted issue.
+* **The reviewer roles did not filter noise.** CrewAI's reviewer and AutoGen's critic are meant to drop
+  weak findings, yet CrewAI raised 7 false alarms on a clean structural table and both raised 3 to 4 on
+  the clean semantic table.
+* **Semantic issues stayed out of reach.** Only treatment and diagnosis mismatches were caught, by
+  PydanticAI on one table and AutoGen on two. No auditor caught a contradicting note, a sex and diagnosis
+  mismatch or the hemoglobin unit change, even with `sample_rows`, `crosstab` and `group_summary` tools
+  available.
+* **Cost is small, latency is not.** Each agent audit costs under one cent at Groq list prices but takes
+  9 to 17 seconds of model time against milliseconds for the rules.
+* **Output shape matters.** The model often returned the report summary as an object of counts instead
+  of a sentence. `AuditReport` flattens a structured summary to text, because the summary is never scored
+  and rejecting the whole report over it would hide correct issue lists.
+
+To run the comparison on other models or more tables:
 
 ```bash
 export GROQ_API_KEY=...            # or put it in .env
-adq evaluate --mode groq           # all four auditors (the baseline makes no model calls)
-# optional: --model <groq model id>, --limit 5 for a quick smoke run, --verbose
+adq compare --models openai/gpt-oss-120b --replicates 3   # resumable from docs/results/cache
 ```
-
-This writes `docs/results/groq_results.json`, `docs/results/groq_summary.md` and
-`docs/results/groq_f1.png`, with token counts and LLM call counts where each framework reports them.
-The table above can then be extended from `groq_summary.md`. Any exception or output that fails
-`AuditReport` validation is scored as schema-invalid with no predictions, so rate-limit errors on a free
-tier show up as lower recall rather than vanishing. The default model is `openai/gpt-oss-120b`, because
-Groq retired its Llama 3.x chat models for free and developer accounts in August 2026.
 
 ## Delivery pipeline
 
@@ -230,8 +276,7 @@ proving.
   which would hide schema failures from the evaluation.
 * **Reviewer roles are part of the design under test.** The CrewAI reviewer and the AutoGen critic have
   no tools. They can only drop or relabel findings using the evidence quoted to them, which is the
-  point of a second agent. Whether that helps or hurts with a real model is one of the questions the
-  real-model run answers.
+  point of a second agent. With gpt-oss-120b they did not remove false alarms.
 * **Unit confusion and range violations are kept apart.** `range_check` reports how many violations a
   known unit factor explains, so glucose in mmol/L counts as `unit_mismatch` and not as
   `out_of_range`. Without that split every unit plant would also score a false positive.
@@ -241,10 +286,12 @@ proving.
 
 ## Limitations
 
-* **No real-model results yet.** The comparison the repo is built for needs a Groq key. Offline
-  numbers only show that the integrations are wired correctly.
-* **The suite is small.** Fifteen tables and 48 issues give wide intervals (the F1 interval spans 0.945
-  to 1.000), and a real-model run would need more replicates to separate frameworks that are close.
+* **The real-model run is a pilot.** One table per severity and tier and one run per table give F1
+  intervals as wide as 0 to 0.89, so the agent frameworks are not separated from each other. Only the
+  gap between the rules and the weaker agents is clear. More replicates are a quota question, not a
+  code change.
+* **One model.** All three frameworks used gpt-oss-120b. Its malformed tool calls may be specific to
+  this model and provider.
 * **Synthetic issues are cleaner than real ones.** Real extracts mix several problems in one column and
   have messy types. The planted issues are deliberately unambiguous so that ground truth is exact.
 * **The rules baseline knows the domain.** Its thresholds and range rules were written for this

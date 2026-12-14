@@ -67,6 +67,21 @@ class AuditReport(BaseModel):
     issues: list[Issue] = Field(default_factory=list)
     summary: str = Field(description="Two or three sentences on overall data quality.")
 
+    @field_validator("summary", mode="before")
+    @classmethod
+    def _flatten_summary(cls, v: object) -> object:
+        """Accept a structured summary and flatten it to text.
+
+        Real models often return the summary as an object of counts and notes.
+        The summary is free text that is never scored, so rejecting the whole
+        report over its shape would hide correct issue lists.
+        """
+        if isinstance(v, dict):
+            return "; ".join(f"{k}: {val}" for k, val in v.items())
+        if isinstance(v, list):
+            return " ".join(str(x) for x in v)
+        return v
+
     def keys(self) -> set[tuple[str, str]]:
         return {i.key() for i in self.issues}
 

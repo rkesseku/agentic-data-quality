@@ -129,4 +129,8 @@ def test_error_kinds():
         "context_too_large"
     assert error_kind(f"APIError: {QUOTA_MESSAGE}: tokens per day") == "quota"
     assert error_kind("ValidationError: 1 validation error for AuditReport") == "invalid_output"
+    assert error_kind("BadRequestError: tool_use_failed: attempted to call tool") == \
+        "invalid_tool_call"
+    assert error_kind("EmptyLLMResponseError: The provider returned no content") == \
+        "empty_response"
     assert error_kind(None) is None

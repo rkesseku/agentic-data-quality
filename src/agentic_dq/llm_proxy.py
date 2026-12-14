@@ -231,11 +231,12 @@ class GroqProxy:
                                     "response": resp})
                     self._account(usage, seconds, False)
                     return 200, resp
+                text = re.sub(r" in organization `[^`]*`", "", text)
                 if r.status_code == 413 or "Request too large" in text:
                     return self._error(400, f"{TOO_LARGE_MESSAGE}: {text[:300]}")
                 if r.status_code == 429:
                     if re.search(r"per day|\(TPD\)|\(RPD\)", text):
-                        self.quota_hit = f"{QUOTA_MESSAGE}: {text[:300]}"
+                        self.quota_hit = f"{QUOTA_MESSAGE}: {text[:500]}"
                         return self._error(400, self.quota_hit)
                     wait = min(_retry_after(r.headers, text) + 0.5, 90)
                     if os.getenv("ADQ_PROXY_DEBUG"):

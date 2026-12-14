@@ -40,3 +40,11 @@ def test_baseline_clean_and_dirty(suite, high_dataset):
     report = run_baseline(high_dataset.df)
     assert high_dataset.truth_keys() <= report.keys()
     assert all(i.severity in Severity for i in report.issues)
+
+
+def test_structured_summary_is_flattened_to_text():
+    r = AuditReport(issues=[], summary={"total_issues": 2, "note": "two gaps"})
+    assert r.summary == "total_issues: 2; note: two gaps"
+    assert AuditReport(issues=[], summary=["a", "b"]).summary == "a b"
+    with pytest.raises(ValidationError):
+        AuditReport(issues=[], summary=3)

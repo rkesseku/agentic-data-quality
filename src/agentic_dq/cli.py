@@ -81,6 +81,8 @@ def cmd_compare(a: argparse.Namespace) -> int:
         print((Path(a.out) / "comparison.md").read_text())
     if not result["complete"]:
         print("PARTIAL: rerun the same command later to continue from the caches.")
+    else:
+        print("COMPLETE")
     return 0
 
 

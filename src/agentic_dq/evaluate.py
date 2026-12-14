@@ -86,6 +86,10 @@ def error_kind(err: str | None) -> str | None:
         return "context_too_large"
     if any(m in err for m in _QUOTA_MARKERS):
         return "quota"
+    if "tool_use_failed" in err or "Tool call validation failed" in err:
+        return "invalid_tool_call"
+    if "EmptyLLMResponse" in err or "returned no content" in err:
+        return "empty_response"
     if "ValidationError" in err or "JSON" in err or "json" in err:
         return "invalid_output"
     return "other"
@@ -216,7 +220,7 @@ def summarize(records: list[RunRecord], n_boot: int = 2000) -> dict[str, Any]:
         "ci95": bootstrap_prf(records, n_boot),
         "schema_valid_rate": round(sum(x.valid for x in records) / len(records), 4),
         "schema_failure_rate": round(1 - sum(x.valid for x in records) / len(records), 4),
-        "error_kinds": dict(Counter(x.error_kind for x in records if x.error_kind)),
+        "error_kinds": dict(Counter(k for x in records if (k := error_kind(x.error)))),
         "clean_false_alarms_mean": (round(float(np.mean([x.fp for x in clean])), 3)
                                     if clean else None),
         "clean_datasets_with_any_alarm": sum(x.fp > 0 for x in clean),

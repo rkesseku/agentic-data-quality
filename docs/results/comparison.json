@@ -1,0 +1,513 @@
+{
+  "suite": {
+    "seed": 7,
+    "replicates": 1,
+    "n_clean": 1,
+    "n_rows": 1200,
+    "runs_per_table": 1
+  },
+  "models": [
+    "openai/gpt-oss-120b"
+  ],
+  "frameworks": [
+    "pydantic_ai",
+    "crewai",
+    "autogen"
+  ],
+  "prices_usd_per_mtok": {
+    "openai/gpt-oss-120b": [
+      0.15,
+      0.6
+    ]
+  },
+  "tiers": {
+    "structural": {
+      "datasets": [
+        "low_00",
+        "medium_00",
+        "high_00",
+        "clean_00"
+      ],
+      "n_planted": 12,
+      "rules_baseline": {
+        "n_datasets": 4,
+        "n_runs": 4,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "ci95": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.75,
+            1.0
+          ],
+          "f1": [
+            0.8571,
+            1.0
+          ]
+        },
+        "schema_valid_rate": 1.0,
+        "schema_failure_rate": 0.0,
+        "error_kinds": {},
+        "clean_false_alarms_mean": 0.0,
+        "clean_datasets_with_any_alarm": 0,
+        "n_clean": 1,
+        "recall_by_issue_type": {
+          "category_drift": 1.0,
+          "constant_column": 1.0,
+          "date_logic": 1.0,
+          "duplicate_id": 1.0,
+          "missingness": 0.5,
+          "out_of_range": 1.0
+        },
+        "recall_by_severity": {
+          "high": 1.0,
+          "low": 0.75,
+          "medium": 1.0
+        },
+        "latency_s_median": 0.11,
+        "latency_s_mean": 0.109,
+        "model_seconds_median": null,
+        "model_seconds_mean": null,
+        "llm_calls_mean": 0.0,
+        "input_tokens_mean": 0.0,
+        "output_tokens_mean": 0.0,
+        "tokens_mean": 0.0,
+        "cost_usd_mean": null,
+        "tool_calls_mean": 20.5,
+        "errors": []
+      },
+      "models": {
+        "openai/gpt-oss-120b": {
+          "metrics": {
+            "pydantic_ai": {
+              "n_datasets": 4,
+              "n_runs": 4,
+              "tp": 11,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.7857,
+              "recall": 0.9167,
+              "f1": 0.8462,
+              "ci95": {
+                "precision": [
+                  0.5714,
+                  1.0
+                ],
+                "recall": [
+                  0.75,
+                  1.0
+                ],
+                "f1": [
+                  0.7273,
+                  1.0
+                ]
+              },
+              "schema_valid_rate": 0.75,
+              "schema_failure_rate": 0.25,
+              "error_kinds": {
+                "invalid_tool_call": 1
+              },
+              "clean_false_alarms_mean": 0.0,
+              "clean_datasets_with_any_alarm": 0,
+              "n_clean": 1,
+              "recall_by_issue_type": {
+                "category_drift": 0.0,
+                "constant_column": 1.0,
+                "date_logic": 1.0,
+                "duplicate_id": 1.0,
+                "missingness": 1.0,
+                "out_of_range": 1.0
+              },
+              "recall_by_severity": {
+                "high": 1.0,
+                "low": 1.0,
+                "medium": 0.75
+              },
+              "latency_s_median": 1.058,
+              "latency_s_mean": 1.47,
+              "model_seconds_median": 8.681,
+              "model_seconds_mean": 11.138,
+              "llm_calls_mean": 9.25,
+              "input_tokens_mean": 23508.2,
+              "output_tokens_mean": 1368.2,
+              "tokens_mean": 24876.5,
+              "cost_usd_mean": 0.004347,
+              "tool_calls_mean": 6.25,
+              "errors": [
+                "ModelRequestRejectedError: status_code: 400, model_name: openai/gpt-oss-120b, body: {'error': {'message': 'upstream 400: {\"error\":{\"message\":\"Tool call validation failed: tool call validation failed: attempted to call tool \\'json\\' which was not in request.tools\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\\\"name\\\\\": \\\\\"json\\\\\", \\\\\"arguments\\\\\": {\\\\n  \\\\\"issues\\\\\": [\\\\n    {\\\\n      \\\\\"column\\\\\": \\\\\"glucose_mg_dl\\\\\",\\\\n      \\\\\"evidence\\\\\": \\\\\"Missing rate over"
+              ]
+            },
+            "crewai": {
+              "n_datasets": 4,
+              "n_runs": 4,
+              "tp": 8,
+              "fp": 13,
+              "fn": 4,
+              "precision": 0.381,
+              "recall": 0.6667,
+              "f1": 0.4848,
+              "ci95": {
+                "precision": [
+                  0.0,
+                  0.5714
+                ],
+                "recall": [
+                  0.0,
+                  1.0
+                ],
+                "f1": [
+                  0.0,
+                  0.7273
+                ]
+              },
+              "schema_valid_rate": 0.75,
+              "schema_failure_rate": 0.25,
+              "error_kinds": {
+                "empty_response": 1
+              },
+              "clean_false_alarms_mean": 7.0,
+              "clean_datasets_with_any_alarm": 1,
+              "n_clean": 1,
+              "recall_by_issue_type": {
+                "category_drift": 1.0,
+                "constant_column": 1.0,
+                "date_logic": 0.5,
+                "duplicate_id": 0.6667,
+                "missingness": 0.5,
+                "out_of_range": 0.5
+              },
+              "recall_by_severity": {
+                "high": 1.0,
+                "low": 0.0,
+                "medium": 1.0
+              },
+              "latency_s_median": 0.57,
+              "latency_s_mean": 3.513,
+              "model_seconds_median": 14.055,
+              "model_seconds_mean": 15.2,
+              "llm_calls_mean": 12.75,
+              "input_tokens_mean": 29722.8,
+              "output_tokens_mean": 2794.0,
+              "tokens_mean": 32516.8,
+              "cost_usd_mean": 0.006135,
+              "tool_calls_mean": 6.75,
+              "errors": [
+                "EmptyLLMResponseError: The provider returned no content for model 'groq/openai/gpt-oss-120b'."
+              ]
+            },
+            "autogen": {
+              "n_datasets": 4,
+              "n_runs": 4,
+              "tp": 7,
+              "fp": 4,
+              "fn": 5,
+              "precision": 0.6364,
+              "recall": 0.5833,
+              "f1": 0.6087,
+              "ci95": {
+                "precision": [
+                  0.5,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  1.0
+                ],
+                "f1": [
+                  0.0,
+                  0.8889
+                ]
+              },
+              "schema_valid_rate": 0.75,
+              "schema_failure_rate": 0.25,
+              "error_kinds": {
+                "invalid_tool_call": 1
+              },
+              "clean_false_alarms_mean": 0.0,
+              "clean_datasets_with_any_alarm": 0,
+              "n_clean": 1,
+              "recall_by_issue_type": {
+                "category_drift": 0.0,
+                "constant_column": 1.0,
+                "date_logic": 0.5,
+                "duplicate_id": 0.6667,
+                "missingness": 0.5,
+                "out_of_range": 0.5
+              },
+              "recall_by_severity": {
+                "high": 1.0,
+                "low": 0.0,
+                "medium": 0.75
+              },
+              "latency_s_median": 0.42,
+              "latency_s_mean": 1.165,
+              "model_seconds_median": 10.079,
+              "model_seconds_mean": 8.877,
+              "llm_calls_mean": 9.0,
+              "input_tokens_mean": 19574.0,
+              "output_tokens_mean": 1944.0,
+              "tokens_mean": 21518.0,
+              "cost_usd_mean": 0.004102,
+              "tool_calls_mean": 6.75,
+              "errors": [
+                "RuntimeError: BadRequestError: Error code: 400 - {'error': {'message': 'upstream 400: {\"error\":{\"message\":\"Tool call validation failed: tool call validation failed: attempted to call tool \\'functions\\\\u003c|channel|\\\\u003ecommentary\\' which was not in request.tools\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\\\"name\\\\\": \\\\\"functions\\\\u003c|channel|\\\\u003ecommentary\\\\\", \\\\\"arguments\\\\\": {\\\\\"column\\\\\":\\\\\"encounter_id\\\\\"}}\"}}\\n', 'type': 'adq_proxy'}}\nTraceback:\nT"
+              ]
+            }
+          },
+          "partial": false,
+          "complete_datasets": [
+            "low_00",
+            "medium_00",
+            "high_00",
+            "clean_00"
+          ],
+          "stopped_reason": null
+        }
+      }
+    },
+    "semantic": {
+      "datasets": [
+        "sem_low_00",
+        "sem_medium_00",
+        "sem_high_00",
+        "sem_clean_00"
+      ],
+      "n_planted": 9,
+      "rules_baseline": {
+        "n_datasets": 4,
+        "n_runs": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ci95": {
+          "precision": [
+            0.0,
+            1.0
+          ],
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "f1": [
+            0.0,
+            0.0
+          ]
+        },
+        "schema_valid_rate": 1.0,
+        "schema_failure_rate": 0.0,
+        "error_kinds": {},
+        "clean_false_alarms_mean": 1.0,
+        "clean_datasets_with_any_alarm": 1,
+        "n_clean": 1,
+        "recall_by_issue_type": {
+          "implausible_pairing": 0.0,
+          "mislabeled_category": 0.0,
+          "note_contradiction": 0.0,
+          "unit_mismatch": 0.0
+        },
+        "recall_by_severity": {
+          "high": 0.0,
+          "low": 0.0,
+          "medium": 0.0
+        },
+        "latency_s_median": 0.101,
+        "latency_s_mean": 0.1,
+        "model_seconds_median": null,
+        "model_seconds_mean": null,
+        "llm_calls_mean": 0.0,
+        "input_tokens_mean": 0.0,
+        "output_tokens_mean": 0.0,
+        "tokens_mean": 0.0,
+        "cost_usd_mean": null,
+        "tool_calls_mean": 25.0,
+        "errors": []
+      },
+      "models": {
+        "openai/gpt-oss-120b": {
+          "metrics": {
+            "pydantic_ai": {
+              "n_datasets": 4,
+              "n_runs": 4,
+              "tp": 1,
+              "fp": 8,
+              "fn": 8,
+              "precision": 0.1111,
+              "recall": 0.1111,
+              "f1": 0.1111,
+              "ci95": {
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  0.3333
+                ],
+                "f1": [
+                  0.0,
+                  0.2222
+                ]
+              },
+              "schema_valid_rate": 0.5,
+              "schema_failure_rate": 0.5,
+              "error_kinds": {
+                "invalid_tool_call": 2
+              },
+              "clean_false_alarms_mean": 0.0,
+              "clean_datasets_with_any_alarm": 0,
+              "n_clean": 1,
+              "recall_by_issue_type": {
+                "implausible_pairing": 0.5,
+                "mislabeled_category": 0.0,
+                "note_contradiction": 0.0,
+                "unit_mismatch": 0.0
+              },
+              "recall_by_severity": {
+                "high": 0.3333,
+                "low": 0.0,
+                "medium": 0.0
+              },
+              "latency_s_median": 1.06,
+              "latency_s_mean": 1.085,
+              "model_seconds_median": 9.721,
+              "model_seconds_mean": 10.018,
+              "llm_calls_mean": 10.25,
+              "input_tokens_mean": 30647.2,
+              "output_tokens_mean": 1697.2,
+              "tokens_mean": 32344.5,
+              "cost_usd_mean": 0.005615,
+              "tool_calls_mean": 4.75,
+              "errors": [
+                "ModelRequestRejectedError: status_code: 400, model_name: openai/gpt-oss-120b, body: {'error': {'message': 'upstream 400: {\"error\":{\"message\":\"Tool call validation failed: tool call validation failed: attempted to call tool \\'json\\' which was not in request.tools\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\\\"name\\\\\": \\\\\"json\\\\\", \\\\\"arguments\\\\\": {\\\\n  \\\\\"issues\\\\\": [\\\\n    {\\\\n      \\\\\"column\\\\\": \\\\\"glucose_mg_dl\\\\\",\\\\n      \\\\\"evidence\\\\\": \\\\\"24 missing values",
+                "ModelRequestRejectedError: status_code: 400, model_name: openai/gpt-oss-120b, body: {'error': {'message': 'upstream 400: {\"error\":{\"message\":\"Tool call validation failed: tool call validation failed: attempted to call tool \\'json\\' which was not in request.tools\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\\\"name\\\\\": \\\\\"json\\\\\", \\\\\"arguments\\\\\": {\\\\n  \\\\\"issues\\\\\": [\\\\n    {\\\\n      \\\\\"column\\\\\": \\\\\"glucose_mg_dl\\\\\",\\\\n      \\\\\"evidence\\\\\": \\\\\"Missing rate 2.17"
+              ]
+            },
+            "crewai": {
+              "n_datasets": 4,
+              "n_runs": 4,
+              "tp": 0,
+              "fp": 21,
+              "fn": 9,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "ci95": {
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "f1": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "schema_valid_rate": 1.0,
+              "schema_failure_rate": 0.0,
+              "error_kinds": {},
+              "clean_false_alarms_mean": 4.0,
+              "clean_datasets_with_any_alarm": 1,
+              "n_clean": 1,
+              "recall_by_issue_type": {
+                "implausible_pairing": 0.0,
+                "mislabeled_category": 0.0,
+                "note_contradiction": 0.0,
+                "unit_mismatch": 0.0
+              },
+              "recall_by_severity": {
+                "high": 0.0,
+                "low": 0.0,
+                "medium": 0.0
+              },
+              "latency_s_median": 0.579,
+              "latency_s_mean": 0.581,
+              "model_seconds_median": 14.432,
+              "model_seconds_mean": 14.916,
+              "llm_calls_mean": 12.0,
+              "input_tokens_mean": 34357.0,
+              "output_tokens_mean": 3816.2,
+              "tokens_mean": 38173.2,
+              "cost_usd_mean": 0.007443,
+              "tool_calls_mean": 10.0,
+              "errors": []
+            },
+            "autogen": {
+              "n_datasets": 4,
+              "n_runs": 4,
+              "tp": 2,
+              "fp": 16,
+              "fn": 7,
+              "precision": 0.1111,
+              "recall": 0.2222,
+              "f1": 0.1481,
+              "ci95": {
+                "precision": [
+                  0.0,
+                  0.1667
+                ],
+                "recall": [
+                  0.0,
+                  0.3333
+                ],
+                "f1": [
+                  0.0,
+                  0.2222
+                ]
+              },
+              "schema_valid_rate": 1.0,
+              "schema_failure_rate": 0.0,
+              "error_kinds": {},
+              "clean_false_alarms_mean": 3.0,
+              "clean_datasets_with_any_alarm": 1,
+              "n_clean": 1,
+              "recall_by_issue_type": {
+                "implausible_pairing": 1.0,
+                "mislabeled_category": 0.0,
+                "note_contradiction": 0.0,
+                "unit_mismatch": 0.0
+              },
+              "recall_by_severity": {
+                "high": 0.3333,
+                "low": 0.0,
+                "medium": 0.3333
+              },
+              "latency_s_median": 0.487,
+              "latency_s_mean": 0.489,
+              "model_seconds_median": 16.52,
+              "model_seconds_mean": 16.476,
+              "llm_calls_mean": 14.25,
+              "input_tokens_mean": 41144.0,
+              "output_tokens_mean": 3931.2,
+              "tokens_mean": 45075.2,
+              "cost_usd_mean": 0.00853,
+              "tool_calls_mean": 12.25,
+              "errors": []
+            }
+          },
+          "partial": false,
+          "complete_datasets": [
+            "sem_low_00",
+            "sem_medium_00",
+            "sem_high_00",
+            "sem_clean_00"
+          ],
+          "stopped_reason": null
+        }
+      }
+    }
+  },
+  "complete": true
+}
