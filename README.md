@@ -15,6 +15,9 @@ cannot see by design, such as a male patient coded on an obstetric delivery or a
 the coded age, every auditor found at most 2 of 9. The practical reading is to run rules first and treat
 an agent as a second reader, not a replacement. This is a pilot of 16 tables, so the intervals are wide.
 
+Short brief: [`docs/brief/brief.pdf`](docs/brief/brief.pdf). Technical report:
+[`docs/brief/technical_report.pdf`](docs/brief/technical_report.pdf).
+
 ## Why this exists
 
 Claims about agent frameworks are usually anecdotes from a single demo. A fair comparison needs three
