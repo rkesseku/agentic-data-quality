@@ -190,7 +190,7 @@ The latencies measure framework overhead around instant scripted replies, with m
 
 ## Delivery checks
 
-GitHub Actions on the main branch passes every job. The test job runs ruff and the test suite on Python 3.11 and 3.12 (39 tests, all offline with no key or network). The evaluation job runs the offline gate. The deployment job runs ansible-lint, builds the image, applies the playbook to the runner, applies it again and requires zero changes as an idempotence check, and then calls the health endpoint and posts a generated table to `/audit` on the deployed container. The Jenkins job boots the controller from its configuration file, confirms that the pipeline job exists and passes the `Jenkinsfile` through Jenkins' declarative linter. This proves the controller setup and the pipeline syntax, but the pipeline stages are not executed inside Jenkins, since the same steps run in the other jobs.
+GitHub Actions on the main branch passes every job. The test job runs ruff and the test suite on Python 3.11 and 3.12 (55 tests, all offline with no key or network). The evaluation job runs the offline gate. The deployment job runs ansible-lint, builds the image, applies the playbook to the runner, applies it again and requires zero changes as an idempotence check, and then calls the health endpoint and posts a generated table to `/audit` on the deployed container. The Jenkins job boots the controller from its configuration file, confirms that the pipeline job exists and passes the `Jenkinsfile` through Jenkins' declarative linter. This proves the controller setup and the pipeline syntax, but the pipeline stages are not executed inside Jenkins, since the same steps run in the other jobs.
 
 # What the results mean in practice
 

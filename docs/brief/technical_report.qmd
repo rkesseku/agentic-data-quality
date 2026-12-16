@@ -99,7 +99,7 @@ format:
 - On finished runs, CrewAI's recall was 1.00 and its precision 0.38. The reviewer agent meant to filter noise let 13 false alarms through.
 - Semantic tier: at most 2 of 9 planted issues found by any auditor. Only treatment and diagnosis mismatches were ever caught.
 - Offline, with scripted models, all three frameworks reproduced the rules baseline table by table (F1 0.979 on 15 tables), which validates the wiring.
-- 39 offline tests pass. Jenkins, Ansible and the API container are checked in GitHub Actions, including an idempotent second deploy.
+- 55 offline tests pass. Jenkins, Ansible and the API container are checked in GitHub Actions, including an idempotent second deploy.
 ]
 ```
 
@@ -290,7 +290,7 @@ The frameworks drove the same 20.3 tool calls with very different numbers of mod
 
 The repository also ships the path a team would use to run this in production. A FastAPI service exposes `POST /audit`, which takes a CSV and a framework name and returns the `AuditReport`, and `GET /health`. A declarative `Jenkinsfile` sets up the environment, lints with ruff, runs the tests, runs the offline evaluation gate, builds the Docker image and deploys it with Ansible. The gate fails the build if any framework's schema-valid rate falls below 1.0 or the baseline F1 falls below the value stored in the repository. A Jenkins controller boots from Configuration as Code with the pipeline job already defined [@jcasc]. An Ansible role installs Docker only when it is missing, renders the environment file, runs the container, restarts it through a handler when the configuration changes and polls the health endpoint until it reports ok [@ansible].
 
-Jenkins and Ansible do not run on the Windows machine this was written on, so GitHub Actions does the proving. The test job runs ruff and 39 offline tests on Python 3.11 and 3.12. The deployment job runs ansible-lint, builds the image, applies the playbook to the runner, applies it a second time and fails unless the second run reports zero changes, and then calls the health endpoint and posts a generated table to `/audit` on the deployed container. The Jenkins job boots the controller from its configuration file, confirms that the pipeline job exists and passes the `Jenkinsfile` through Jenkins' declarative linter. That proves the controller setup and the pipeline syntax. It does not execute the pipeline stages inside Jenkins, since the same steps already run in the other jobs.
+Jenkins and Ansible do not run on the Windows machine this was written on, so GitHub Actions does the proving. The test job runs ruff and 55 offline tests on Python 3.11 and 3.12. The deployment job runs ansible-lint, builds the image, applies the playbook to the runner, applies it a second time and fails unless the second run reports zero changes, and then calls the health endpoint and posts a generated table to `/audit` on the deployed container. The Jenkins job boots the controller from its configuration file, confirms that the pipeline job exists and passes the `Jenkinsfile` through Jenkins' declarative linter. That proves the controller setup and the pipeline syntax. It does not execute the pipeline stages inside Jenkins, since the same steps already run in the other jobs.
 
 # What the results mean in practice
 
@@ -314,7 +314,7 @@ Three design lessons follow. First, put a rules gate first and use an agent as a
 
 # How to reproduce
 
-The README lists the commands. In short, `pip install -e ".[dev]"` installs the package and `pytest` runs the 39 offline tests. `adq evaluate --mode offline --gate ci/eval_baseline.json` reruns the offline suite and the CI gate. `adq compare --models openai/gpt-oss-120b --replay-only` rebuilds every real-model table in this report from the cached responses, with no key and no API calls. `Rscript docs/brief/make_figures.R` and `Rscript docs/brief/make_report_figures.R` draw the figures.
+The README lists the commands. In short, `pip install -e ".[dev]"` installs the package and `pytest` runs the 55 offline tests. `adq evaluate --mode offline --gate ci/eval_baseline.json` reruns the offline suite and the CI gate. `adq compare --models openai/gpt-oss-120b --replay-only` rebuilds every real-model table in this report from the cached responses, with no key and no API calls. `Rscript docs/brief/make_figures.R` and `Rscript docs/brief/make_report_figures.R` draw the figures.
 
 # References {.unnumbered}
 
