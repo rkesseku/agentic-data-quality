@@ -72,7 +72,7 @@ format:
 #align(center)[
   #set par(justify: false, first-line-indent: 0pt)
   #v(0.2em)
-  #text(size: 16.5pt, weight: "bold")[Do Data-Quality Checks Need an AI Agent?]
+  #text(size: 16.5pt, weight: "bold", hyphenate: false)[Agentic AI vs Rules: Do Data-Quality Checks Need an AI Agent?]
   #v(0.35em)
   #text(size: 11.5pt, style: "italic")[PydanticAI, CrewAI and AutoGen on one toolbox, one output schema and one test set, scored against a rules baseline with a real model]
   #v(0.9em)
